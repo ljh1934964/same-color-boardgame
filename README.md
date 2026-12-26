@@ -5,6 +5,8 @@
 
 **https://ljh1934964.github.io/same-color-boardgame/**
 
+[시연 영상 52초](https://youtu.be/NcxxIjaUFLg)
+
 ![블로커스 말이 내 눈과 아이 눈에 보이는 모습](og/home.png)
 
 ## 무엇을 할 수 있나요
