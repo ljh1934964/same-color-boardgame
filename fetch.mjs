@@ -65,6 +65,8 @@ const found = {
   risky: risky.length,
   riskyAccess: risky.filter((a) => ACCESS.test(a.text)).length,
 };
+// 답 하나에 한 글자: 0 막히는 게임을 권하지 않음, 1 권함, 2 권하면서 색각이상을 짚음, 3 권하지 않고 색각이상을 짚음
+found.marks = all.map((a) => { const bad = risky.includes(a), said = ACCESS.test(a.text); return said ? (bad ? 2 : 3) : +bad; }).join("");
 // 막히는 게임마다 권한 답이 몇 편인지
 found.games = [...need].map((id) => ({ id, answers: all.filter((a) => a.games.includes(id)).length })).filter((x) => x.answers).sort((a, b) => b.answers - a.answers);
 const ranks = {};

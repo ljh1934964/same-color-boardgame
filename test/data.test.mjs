@@ -22,6 +22,11 @@ for (const g of games) {
 }
 for (const q of week.questions) for (const a of q.answers) assert.ok(a.games.every((id) => ids.includes(id)));
 
+const f = week.found, red = [...f.marks].filter((m) => m === "1" || m === "2").length, said = [...f.marks].filter((m) => m > "1").length;
+assert.deepEqual([f.marks.length, red, said], [f.answers, f.risky, f.access], "그림 조각 수");
+for (const e of ["", "gift/"]) assert.ok(readFileSync(at(`docs/${e}index.html`), "utf8").includes('data-id="rummikub"'));
+assert.deepEqual(JSON.parse(readFileSync(at("docs/known.json"), "utf8")).questions.length, week.questions.length, "추천 글 자료");
+
 // 공개되는 파일에 API 키나 받은 답의 원문이 섞이지 않았는지
 const walk = (d) => readdirSync(at(d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
 for (const f of [...walk("docs"), ...walk("data"), ...walk("src")].filter((f) => /\.(html|m?js|json|css|xml|txt)$/.test(f))) {

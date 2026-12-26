@@ -3,14 +3,32 @@ import { store } from "./site.js";
 import { findGames } from "./check.js";
 
 const $ = (s) => document.querySelector(s);
-const data = JSON.parse($("#known").textContent);
 const box = $("[data-ask]"), out = $("[data-result]"), say = $("[data-say]"), sample = $("[data-sample]");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
-function check(from) {
+// 게임 자료는 첫 화면이 뜬 뒤 따로 받는다. 실패하면 알리고, 다시 누르면 새로 받는다.
+let data;
+async function load() {
+  if (data) return true;
+  const slow = setTimeout(() => { say.textContent = "게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다."; }, 1200);
+  try {
+    const res = await fetch("known.json", { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    return true;
+  } catch (e) {
+    console.warn("known.json", e);
+    out.replaceChildren();
+    say.textContent = "게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 「확인하기」를 다시 눌러 주세요. 아래 게임 목록은 그대로 볼 수 있습니다.";
+    return false;
+  } finally { clearTimeout(slow); }
+}
+
+async function check(from) {
   const text = box.value.trim();
   out.replaceChildren();
   if (!text) { say.textContent = "추천 글을 먼저 붙여 넣어 주세요."; store.set("ask", ""); return; }
+  if (!(await load())) return;
   const { ids, unknown } = findGames(text, data.games, data.others);
   store.set("ask", text.slice(0, 20000));
   const of = (need) => data.games.filter((g) => g.need === need && ids.includes(g.id)), bad = of("yes").length;
@@ -23,7 +41,7 @@ function check(from) {
     if (!games.length) continue;
     // 아래 게임 목록에 있는 줄을 그대로 베껴 쓴다.
     const list = el("ul", { className: "list" }, ...games.map((g) => {
-      const li = $(`#games li:has([data-own="${g.id}"])`).cloneNode(true);
+      const li = $(`#games li[data-id="${g.id}"]`).cloneNode(true);
       li.removeAttribute("data-name");
       li.hidden = false;
       li.querySelector(".own").remove();
@@ -38,8 +56,8 @@ function check(from) {
 
 $("[data-check]").addEventListener("click", () => check());
 box.addEventListener("paste", () => setTimeout(check));
-sample.addEventListener("change", () => {
-  if (!sample.value) return;
+sample.addEventListener("change", async () => {
+  if (!sample.value || !(await load())) return;
   const [q, a] = sample.value.split("/").map(Number), { text, answers } = data.questions[q];
   box.value = `${answers[a].ai}, “${text}”\n${answers[a].games.map((id) => data.games.find((g) => g.id === id).names[0]).join(", ")}`;
   check();
