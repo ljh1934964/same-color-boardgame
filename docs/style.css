@@ -19,13 +19,14 @@ img,canvas{display:block;max-width:100%}
 .top{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:14px var(--pad)}
 .logo{font-size:27px;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:2px 22px}
-nav a{padding:8px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a{padding:9px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 main>section,main>article{padding:clamp(26px,3.6vw,48px) var(--pad)}
 main>section>*+*{margin-top:16px}
 .lead{font-size:clamp(17px,1.6vw,20px)}
 .big{font-size:clamp(20px,2.3vw,27px);line-height:1.55;max-width:32em}
 .note,.source,figcaption,footer{font-size:15px;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid #000;border-radius:4px;background:var(--go);color:#000;font:600 17px/1.3 var(--body);text-decoration:none;cursor:pointer}
+.btn{transition:scale .12s ease-out}.btn:active{scale:.96}
 .btn:hover{background:#000;color:#fff}.btn.line{background:none}.btn.line:hover{background:#000}
 .btn:disabled{background:none;border-color:var(--line);color:var(--soft);cursor:not-allowed}
 
@@ -36,7 +37,7 @@ main>section>*+*{margin-top:16px}
 .look{display:grid;gap:14px}
 .split{margin-inline:0;margin-block:0}
 .duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px clamp(24px,4vw,64px);align-items:start}
-.duo>div>*+*,.mix div:not([class])>*+*{margin-top:18px}
+.duo>div>*+*,.for>*+*,.mix div:not([class])>*+*{margin-top:18px}
 .frame{position:relative;overflow:hidden;border-radius:6px;background:#777;line-height:0}
 .frame img{width:100%;height:auto}
 .frame canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--cut,50%))}
@@ -61,8 +62,8 @@ legend{padding:0;font-weight:600}
 .eye span,.opts fieldset span{display:inline-block;padding:9px 15px;border:2px solid #000;border-radius:4px;background:none;line-height:1.4}
 .eye input:checked+span,.opts input:checked+span{background:#000;color:#fff}
 .eye input:focus-visible+span,.opts input:focus-visible+span{outline:3px solid #000;outline-offset:3px}
-.mild{display:inline-flex;gap:8px;align-items:center;padding:9px 4px}
-input[type=checkbox]{width:20px;height:20px;accent-color:#000;flex:none}
+.mild{display:inline-flex;gap:8px;align-items:center;padding:9px 0}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#000;flex:none}
 
 /* 말 */
 .pc{--k:var(--deutan);display:inline-block;width:48px;height:48px;flex:none}
@@ -124,8 +125,8 @@ details>*+*{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:8px 0
 .letter{background:var(--paper)}
 blockquote{margin:0;padding:20px 22px;max-width:40em;background:#fff;border-radius:4px;font-size:18px}
 .swap .list,.asked{max-width:none}
-.asked li{display:flex;flex-wrap:wrap;gap:2px 18px;padding:12px 0;border-top:1px solid var(--line)}
-.asked span{color:var(--soft);font-size:15px;align-self:center}
+.asked li{display:flex;flex-wrap:wrap;gap:0 18px;padding:2px 0;border-top:1px solid var(--line)}
+.asked span{color:var(--soft);font-size:15px;align-self:center;font-variant-numeric:tabular-nums}.asked a{display:inline-block;padding:11px 0}.who a{padding-block:9px}
 .question h1{font-size:clamp(30px,4.6vw,56px)}
 
 /* 사진 확인 */
@@ -152,6 +153,7 @@ select,.sheet input[type=number]{min-height:46px;padding:6px 10px;border:2px sol
 .sheet section{margin:0 0 8mm}
 .row{margin-top:3mm}.row.off{color:var(--soft)}
 .row label{display:flex;gap:8px;align-items:center;font-size:15px}
+@media screen{.row label{min-height:44px}}
 .cells{display:flex;flex-wrap:wrap;margin-top:1mm}
 .cells i{display:grid;font-style:normal;place-items:center;width:var(--mm);height:var(--mm);border:.2mm solid #999;margin:0 -.2mm -.2mm 0}
 .cells svg{width:72%;height:72%;font-family:var(--body)}
@@ -176,7 +178,7 @@ body{font-size:16.5px}
 .eye legend{float:none;width:100%}
 .eye span{padding:9px 12px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:active{scale:1}}
 @media print{
 @page{size:A4;margin:10mm}
 body{background:#fff}.noprint,.skip{display:none!important}

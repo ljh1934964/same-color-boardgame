@@ -139,7 +139,7 @@ for (const g of ranked) {
   const worst = mixed(g, "deutan")[0] || mixed(g, "protan")[0];
   const block = (eye) => {
     const m = mixed(g, eye);
-    return `<div class="for ${eye}">${m.length ? `<ul class="pairs">${m.map((p) => `<li><span class="mine">${piece(g, p.a, "me")}${piece(g, p.b, "me")}</span><span class="kids">${piece(g, p.a, "kid")}${piece(g, p.b, "kid")}</span><p><b>${wa(p.a.name)} ${p.b.name}</b> ${verdict(p.d).text}</p></li>`).join("")}</ul>` : `<p class="clear">${EYES[eye]}으로 계산하면 이 게임의 색은 서로 구별됩니다.${g.need === "yes" ? " 다만 색이 꼭 필요한 게임이라, 조명이 어둡거나 표시가 작으면 달라질 수 있습니다." : ""}</p>`}</div>`;
+    return `<div class="for ${eye}">${m.length ? `<p class="how">위 두 개는 내 눈, 아래 두 개는 아이 눈입니다.</p><ul class="pairs">${m.map((p) => `<li><span class="mine">${piece(g, p.a, "me")}${piece(g, p.b, "me")}</span><span class="kids">${piece(g, p.a, "kid")}${piece(g, p.b, "kid")}</span><p><b>${wa(p.a.name)} ${p.b.name}</b> ${verdict(p.d).text}</p></li>`).join("")}</ul>` : `<p class="clear">${EYES[eye]}으로 계산하면 이 게임의 색은 서로 구별됩니다.${g.need === "yes" ? " 다만 색이 꼭 필요한 게임이라, 조명이 어둡거나 표시가 작으면 달라질 수 있습니다." : ""}</p>`}</div>`;
   };
   const swap = ranked.filter((x) => x.need === "no" && x.id !== g.id).slice(0, 3);
   const mixText = worst ? `${wa(worst.a.name)} ${worst.b.name} 색을 헷갈릴 수 있습니다. ` : "";
@@ -149,7 +149,7 @@ for (const g of ranked) {
     main: (base) => `<section class="ghead"><div><h1>${esc(g.name)}</h1><p class="ver">${gr.v}</p><p class="use">${esc(g.use)}</p></div>
 <div class="bigpcs">${cs.length ? cs.map((c) => `<figure>${piece(g, c)}<figcaption>${c.name}</figcaption></figure>`).join("") : blank(g)}</div></section>
 <section class="act"><h2>이렇게 해 보세요</h2><p class="big">${esc(g.act)}</p><p class="btns">${g.need !== "no" && cs.length ? `<a class="btn" href="${base}stickers/?g=${g.id}">붙일 표시 만들기</a>` : ""}<a class="btn line" href="${base}photo/">우리 집 게임 사진으로 확인</a></p></section>
-<section class="mix"><h2>섞여 보이는 색</h2>${cs.length > 1 ? `${eyePick("g")}<div class="${g.photo ? "duo" : ""}">${g.photo ? photo(g.photo, base) : ""}<div><p class="how">위 두 개는 내 눈, 아래 두 개는 아이 눈입니다.</p>${Object.keys(EYES).map(block).join("")}
+<section class="mix"><h2>섞여 보이는 색</h2>${cs.length > 1 ? `${eyePick("g")}<div class="${g.photo ? "duo" : ""}">${g.photo ? photo(g.photo, base) : ""}<div>${Object.keys(EYES).map(block).join("")}
 <p class="note">${g.lit ? "위 사진에서 잰 색을 흰 탁자에 맞춰 밝힌 뒤 계산했습니다. 우리 집 조명에서는 다를 수 있습니다." : all ? "위 사진에서 잰 색으로 계산했습니다. 조명과 인쇄에 따라 우리 집 게임과 다를 수 있습니다." : measured ? "사진에서 보이는 색은 재서 쓰고, 나머지는 색 이름에 맞춘 대표색을 썼습니다." : "실물을 잰 색이 아니라 색 이름에 맞춘 대표색으로 계산했습니다. 정확히 알려면 우리 집 게임을 사진으로 찍어 확인하세요."}</p></div></div>` : `<p>${g.need === "no" ? "승부에 색이 쓰이지 않아 견줄 색이 없습니다." : "말의 색 이름을 자료에서 확인하지 못했습니다. 우리 집 게임을 사진으로 찍어 확인해 보세요."}</p>`}</section>
 <section class="cue2"><h2>색 말고 무엇으로 구별하나요?</h2><p>${esc(g.cue)}</p><p class="note">${g.guess ? "규칙과 구성품 설명을 읽고 이 사이트가 판단했습니다. 실물로 시험한 결과는 아닙니다." : "접근성 리뷰나 규칙 자료가 직접 뒷받침하는 내용입니다."} 판마다 구성이 다를 수 있으니 상자를 열어 확인하세요. 참고한 자료: ${g.src.map(([t, u]) => `<a href="${u}">${t}</a>`).join(", ")}</p></section>
 <section class="letter" data-note><h2>같이 놀 어른에게 보낼 글</h2><blockquote data-text>우리 아이는 색을 구별하기 어려워요. “${esc(g.name)}” 할 때 ${worst && g.need !== "no" ? `${wa(worst.a.name)} ${worst.b.name} 색이 비슷해 보일 수 있어요. ` : "색 이름보다 모양이나 숫자로 말해 주시면 편해해요. "}${esc(g.act)}</blockquote><button class="btn line" data-copy>글 복사하기</button><p role="status"></p></section>
