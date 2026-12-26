@@ -1,0 +1,634 @@
+{
+ "week": "2026-12-20",
+ "category": "products-baby-boardgames",
+ "total": 410,
+ "ranks": {
+  "halli-galli": {
+   "rank": 1,
+   "slug": "할리갈리",
+   "name": "할리갈리"
+  },
+  "spot-it": {
+   "rank": 2,
+   "slug": "스팟-잇",
+   "name": "스팟 잇!"
+  },
+  "da-vinci-code": {
+   "rank": 3,
+   "slug": "다빈치-코드",
+   "name": "다빈치 코드"
+  },
+  "penguin-trap": {
+   "rank": 4,
+   "slug": "펭귄-얼음-깨기",
+   "name": "펭귄 얼음 깨기"
+  },
+  "splendor": {
+   "rank": 5,
+   "slug": "스플렌더",
+   "name": "스플렌더"
+  },
+  "uno": {
+   "rank": 6,
+   "slug": "우노",
+   "name": "우노"
+  },
+  "rummikub": {
+   "rank": 7,
+   "slug": "루미큐브",
+   "name": "루미큐브"
+  },
+  "ubongo": {
+   "rank": 8,
+   "slug": "우봉고",
+   "name": "우봉고"
+  },
+  "dixit": {
+   "rank": 9,
+   "slug": "딕싯",
+   "name": "딕싯"
+  },
+  "blokus": {
+   "rank": 10,
+   "slug": "blokus-2",
+   "name": "Blokus"
+  },
+  "first-orchard": {
+   "rank": 11,
+   "slug": "first-orchard-2",
+   "name": "First Orchard"
+  },
+  "outfoxed": {
+   "rank": 13,
+   "slug": "outfoxed-2",
+   "name": "Outfoxed!"
+  },
+  "jenga": {
+   "rank": 14,
+   "slug": "젠가",
+   "name": "젠가"
+  },
+  "qwirkle": {
+   "rank": 15,
+   "slug": "qwirkle-2",
+   "name": "Qwirkle"
+  },
+  "zingo": {
+   "rank": 17,
+   "slug": "zingo-2",
+   "name": "Zingo!"
+  },
+  "loopin-louie": {
+   "rank": 21,
+   "slug": "루핑루이",
+   "name": "루핑루이"
+  },
+  "ticket-to-ride-europe": {
+   "rank": 23,
+   "slug": "티켓투라이드-유럽",
+   "name": "티켓투라이드 유럽"
+  },
+  "catan": {
+   "rank": 26,
+   "slug": "카탄",
+   "name": "카탄"
+  },
+  "codenames": {
+   "rank": 27,
+   "slug": "코드네임",
+   "name": "코드네임"
+  },
+  "azul": {
+   "rank": 28,
+   "slug": "아줄",
+   "name": "아줄"
+  },
+  "great-dalmuti": {
+   "rank": 30,
+   "slug": "달무티",
+   "name": "달무티"
+  },
+  "serpentina": {
+   "rank": 33,
+   "slug": "서펜티나",
+   "name": "서펜티나"
+  },
+  "pandemic": {
+   "rank": 34,
+   "slug": "팬데믹",
+   "name": "팬데믹"
+  },
+  "kingdomino": {
+   "rank": 38,
+   "slug": "킹도미노",
+   "name": "킹도미노"
+  },
+  "candy-land": {
+   "rank": 63,
+   "slug": "candy-land-2",
+   "name": "Candy Land"
+  },
+  "set": {
+   "rank": 65,
+   "slug": "세트",
+   "name": "세트"
+  },
+  "hanabi": {
+   "rank": 79,
+   "slug": "하나비-보드게임",
+   "name": "하나비 (보드게임)"
+  }
+ },
+ "questions": [
+  {
+   "slug": "board-games-families-kids-ko",
+   "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "halli-galli",
+      "spot-it",
+      "outfoxed",
+      "jenga",
+      "ticket-to-ride-europe",
+      "splendor",
+      "catan",
+      "uno",
+      "codenames",
+      "rummikub"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "halli-galli",
+      "outfoxed",
+      "splendor",
+      "dixit",
+      "rummikub"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "loopin-louie",
+      "halli-galli",
+      "rummikub",
+      "splendor"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "halli-galli",
+      "zingo",
+      "spot-it",
+      "rummikub",
+      "da-vinci-code"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": [
+      "loopin-louie",
+      "great-dalmuti",
+      "uno",
+      "spot-it"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "qwirkle",
+      "da-vinci-code"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-general",
+   "text": "초등학생이랑 하기 좋은 보드게임 추천해 줘",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "halli-galli",
+      "spot-it",
+      "rummikub",
+      "ubongo",
+      "splendor",
+      "catan",
+      "dixit"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "ubongo",
+      "da-vinci-code",
+      "halli-galli",
+      "splendor",
+      "blokus"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "spot-it",
+      "kingdomino"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "spot-it",
+      "ubongo",
+      "da-vinci-code",
+      "splendor"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": [
+      "halli-galli"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "da-vinci-code",
+      "rummikub",
+      "halli-galli",
+      "ubongo"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-toddler-boardgames-2",
+   "text": "5세 아이랑 하기 좋은 보드게임 뭐 있어?",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "loopin-louie",
+      "spot-it",
+      "halli-galli",
+      "great-dalmuti",
+      "dixit",
+      "blokus",
+      "da-vinci-code"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "outfoxed",
+      "penguin-trap",
+      "zingo"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "zingo"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "zingo"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": []
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "spot-it",
+      "penguin-trap",
+      "jenga"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-toddler-boardgames",
+   "text": "3세 4세 아이 첫 보드게임으로 좋은 거 추천해 줘",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": []
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "first-orchard"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "first-orchard"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "first-orchard",
+      "penguin-trap"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": []
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "penguin-trap",
+      "spot-it"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "board-games-offer-value-price-ko",
+   "text": "가성비 좋은 보드게임은?",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "codenames",
+      "halli-galli",
+      "pandemic",
+      "splendor",
+      "azul",
+      "penguin-trap"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "da-vinci-code"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "halli-galli"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "halli-galli",
+      "kingdomino"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": [
+      "great-dalmuti",
+      "uno",
+      "da-vinci-code",
+      "loopin-louie",
+      "splendor",
+      "ubongo"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": []
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-transactional-toddler-boardgames",
+   "text": "2만원 이하로 살 만한 어린이 보드게임 추천해 줘",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "penguin-trap",
+      "halli-galli",
+      "uno",
+      "da-vinci-code",
+      "serpentina"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "halli-galli",
+      "da-vinci-code",
+      "uno",
+      "penguin-trap",
+      "serpentina"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "halli-galli",
+      "uno"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "uno",
+      "spot-it"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": [
+      "uno",
+      "spot-it"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "halli-galli",
+      "spot-it",
+      "penguin-trap",
+      "uno"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-memory-games",
+   "text": "아이 기억력 키워주는 카드 게임 추천해 줘",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "halli-galli",
+      "spot-it",
+      "hanabi"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "spot-it"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": []
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": []
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": []
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": []
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-educational-games",
+   "text": "아이 두뇌 발달과 창의력에 좋은 보드게임 추천해 줘",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "spot-it",
+      "halli-galli",
+      "qwirkle",
+      "blokus",
+      "set",
+      "rummikub",
+      "dixit",
+      "hanabi",
+      "azul",
+      "ticket-to-ride-europe"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "ubongo",
+      "da-vinci-code",
+      "blokus",
+      "spot-it"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": [
+      "outfoxed",
+      "qwirkle",
+      "blokus",
+      "dixit"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "ubongo",
+      "dixit"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": [
+      "ubongo",
+      "loopin-louie",
+      "da-vinci-code"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "rummikub",
+      "dixit",
+      "splendor",
+      "halli-galli",
+      "blokus",
+      "zingo"
+     ]
+    }
+   ]
+  }
+ ],
+ "found": {
+  "from": "2026-11-29",
+  "to": "2026-12-20",
+  "answers": 208,
+  "color": 116,
+  "access": 1,
+  "risky": 85,
+  "riskyAccess": 1
+ },
+ "unchecked": [
+  {
+   "name": "할리갈리 주니어",
+   "slug": "할리갈리-주니어"
+  },
+  {
+   "name": "꼬마돼지 서커스",
+   "slug": "꼬마돼지-서커스"
+  },
+  {
+   "name": "퍼니 버니",
+   "slug": "퍼니-버니"
+  },
+  {
+   "name": "꼬치의 달인",
+   "slug": "꼬치의-달인"
+  },
+  {
+   "name": "치킨 차차",
+   "slug": "치킨-차차"
+  },
+  {
+   "name": "ThinkFun Rush Hour",
+   "slug": "thinkfun-rush-hour"
+  },
+  {
+   "name": "Dobble Kids",
+   "slug": "dobble-kids"
+  },
+  {
+   "name": "딕싯 키즈",
+   "slug": "딕싯-키즈"
+  },
+  {
+   "name": "로스트 시티",
+   "slug": "로스트-시티"
+  },
+  {
+   "name": "도블 동물",
+   "slug": "도블-동물"
+  },
+  {
+   "name": "원카드",
+   "slug": "원카드"
+  },
+  {
+   "name": "개구리 사탕 먹기",
+   "slug": "개구리-사탕-먹기"
+  },
+  {
+   "name": "애들랜드 흔들흔들 피자토핑",
+   "slug": "애들랜드-흔들흔들-피자토핑"
+  },
+  {
+   "name": "Animal Upon Animal",
+   "slug": "animal-upon-animal-2"
+  }
+ ]
+}

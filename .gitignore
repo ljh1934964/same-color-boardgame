@@ -1,0 +1,5 @@
+.env
+cache/
+.omc/
+__pycache__/
+node_modules/
