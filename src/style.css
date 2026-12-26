@@ -88,7 +88,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#000;flex:none
 .own{display:flex;gap:9px;align-items:center;padding:12px 0;white-space:nowrap;cursor:pointer}
 .who{grid-column:1/-1;margin:-6px 0 12px!important;font-size:15px;color:var(--soft)}
 .ownbar{position:sticky;bottom:0;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px var(--pad);background:#000;color:#fff;z-index:5}
-.ownbar .btns{padding:0;gap:8px}.ownbar .btn{border-color:var(--go)}.ownbar .btn.line{color:#fff}.ownbar .btn:hover{background:#fff}.ownbar .btn:hover{color:#000}
+.ownbar .btns{padding:0;gap:8px;flex:none;flex-wrap:nowrap}.ownbar .btn{border-color:var(--go)}.ownbar .btn.line{color:#fff}.ownbar .btn:hover{background:#fff}.ownbar .btn:hover{color:#000}
 
 /* AI 추천 글 확인 */
 textarea{display:block;width:100%;max-width:46em;padding:12px 14px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;font:400 18px/1.6 var(--body);resize:vertical}
