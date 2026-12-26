@@ -182,7 +182,10 @@ body{font-size:16.5px}
 .top{padding-block:10px 4px}nav{gap:0 14px;font-size:15.5px}
 .hero .lead{font-size:16.5px}.say>*+*{margin-top:12px}
 .list li{grid-template-columns:minmax(0,1fr);padding-bottom:4px}.go{grid-template-columns:minmax(0,1fr);padding-bottom:2px}
-.own{padding:8px 0 12px}.dots{gap:4px}.dots i{width:17px;height:17px}.ownbar{gap:10px}.ownbar .btn{padding:8px 12px;min-height:46px;font-size:15px}.pairs{gap:26px 20px}.pairs li{width:calc(50% - 10px)}.pairs .pc{width:64px;height:64px}.who{margin:0 0 4px!important;order:1}
+.list li{position:relative}.own{position:absolute;top:4px;right:0;padding:0;min-height:44px;font-size:15px}.list li:has(.own) .name{padding-right:140px}
+.asked li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}.asked a+span:not(:last-child){grid-column:1/-1;margin:-6px 0 11px}.asked span:last-child{grid-area:1/2}
+.hero .btns{display:grid;gap:10px}.find input{flex:1 1 100%}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.dots i{width:auto;height:auto;aspect-ratio:1}.ownbar{gap:10px}.ownbar .btn{padding:8px 12px;min-height:46px;font-size:15px}.pairs{gap:26px 20px}.pairs li{width:calc(50% - 10px)}.pairs .pc{width:64px;height:64px}.who{margin:0 0 4px!important;order:1}
 .pc{width:42px;height:42px}
 .eye legend{float:none;width:100%}
 .eye span{padding:9px 12px}

@@ -102,7 +102,7 @@ const place = (g) => { const r = rank(g); return r ? `AI 추천 순서 ${grGame(
 const row = (g, base, note = "", own = true) => `<li data-id="${g.id}" data-name="${esc(g.name)}"><a class="go" href="${base}g/${g.id}/"><span class="name">${esc(g.name)}</span><span class="pcs">${g.colors.length ? colorsOf(g).map((c) => piece(g, c)).join("") : blank(g)}</span><span class="cue">${esc(g.use)}</span></a>
 ${own ? `<label class="own"><input type="checkbox" data-own="${g.id}"> 우리 집에 있어요</label>` : ""}<p class="who">${note}${place(g)}</p></li>`;
 const f = week.found;
-const bar = (base) => `<div class="ownbar noprint" data-bar hidden><p>우리 집 게임 <b data-count>0</b>개</p><p class="btns"><a class="btn" href="${base}stickers/">표시 만들기</a><a class="btn line" href="${base}gift/">친척에게 보낼 목록</a></p></div>`;
+const bar = (base) => `<div class="ownbar noprint" data-bar hidden><p>우리 집 게임 <b data-count>0</b>개</p><p class="btns"><a class="btn" href="${base}stickers/">표시 만들기</a><a class="btn line" href="${base}gift/">선물 목록</a></p></div>`;
 // 첫 화면의 추천 글 확인이 쓰는 자료
 writeFileSync(here("./docs/known.json"), JSON.stringify({ games: ranked.map((g) => ({ id: g.id, need: g.need, names: namesOf(g), stick: g.colors.length > 1 })), groups: GROUPS.map(({ need, h }) => ({ need, h })), others: week.others, questions: week.questions.map(({ text, answers }) => ({ text, answers })) }));
 // AI 답 하나를 조각 하나로. 초록은 고른 눈에 빨강과 같아 보이는 것을 눈마다 따로 쓴다.
