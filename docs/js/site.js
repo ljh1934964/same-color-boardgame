@@ -2,7 +2,7 @@
 import { simulatePixels } from "./photo.js";
 
 const root = document.documentElement;
-const store = {
+export const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* 저장이 막힌 브라우저에서는 이번 화면에서만 쓴다 */ } },
 };
@@ -47,6 +47,12 @@ for (const box of document.querySelectorAll("[data-split]")) {
   else img.addEventListener("load", ready, { once: true });
   img.addEventListener("error", () => box.classList.add("failed"));
   if (img.complete && !img.naturalWidth) box.classList.add("failed");
+}
+
+// 새 측정 주를 받지 못한 채 3주가 지나면 자료가 오래됐다고 알린다.
+for (const t of document.querySelectorAll("[data-week]")) {
+  const weeks = Math.floor((Date.now() - Date.parse(t.dataset.week)) / 6048e5);
+  if (weeks >= 3) { t.hidden = false; t.textContent = `${weeks}주 전에 측정한 자료라 지금 순위와 다를 수 있습니다.`; }
 }
 
 // 우리 집에 있는 게임

@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { games, PALETTE } from "./data/games.mjs";
 import { difference, hexToRgb, rgbToHex, simulate } from "./src/color.js";
 import { MARKS, SHAPES } from "./src/shapes.js";
+import { namesOf } from "./src/check.js";
 import { CLOSE, HARD, verdict } from "./src/verdict.js";
 
 const SITE = process.env.SITE_URL || "https://ljh1934964.github.io/same-color-boardgame/";
@@ -62,7 +63,7 @@ const photo = (key, base, first) => {
 <figcaption>사진 <a href="${p.url}">${p.title}</a>, ${p.by}, <a href="${LICENSE(p.lic)}">${p.lic}</a>. 오른쪽은 이 사이트가 색을 바꾼 것이며 같은 조건으로 쓸 수 있습니다.</figcaption></figure>`;
 };
 const grLink = (path, text) => `<a href="${GR}/${path}">${text}</a>`;
-const source = `<p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주. AI가 답에서 추천한 순서이며 게임의 품질이나 판매 순위가 아닙니다.</p>`;
+const source = `<p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주. AI가 답에서 추천한 순서이며 게임의 품질이나 판매 순위가 아닙니다. <strong data-week="${week.week}" hidden></strong></p>`;
 
 const paths = [];
 function page(path, { title, desc, og, main, script = "site.js", shapes = [], cls = "", ld }) {
@@ -89,24 +90,35 @@ function page(path, { title, desc, og, main, script = "site.js", shapes = [], cl
 // docs/ 는 이 스크립트가 통째로 다시 만드는 폴더다. og 그림은 따로 만든 것을 옮긴다.
 rmSync(here("./docs/"), { recursive: true, force: true });
 mkdirSync(here("./docs/js/"), { recursive: true });
-for (const f of ["color.js", "verdict.js", "photo.js", "site.js", "shapes.js", "stickers.js", "photo-page.js"]) cpSync(here(`./src/${f}`), here(`./docs/js/${f}`));
+for (const f of ["color.js", "verdict.js", "photo.js", "site.js", "shapes.js", "stickers.js", "photo-page.js", "check.js", "home.js"]) cpSync(here(`./src/${f}`), here(`./docs/js/${f}`));
 cpSync(here("./src/style.css"), here("./docs/style.css"));
 cpSync(here("./photos/"), here("./docs/img/"), { recursive: true });
 if (existsSync(here("./og/"))) cpSync(here("./og/"), here("./docs/og/"), { recursive: true });
 writeFileSync(here("./docs/.nojekyll"), "");
 writeFileSync(here("./docs/icon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#d7262b" d="M24 2a22 22 0 0 0 0 44z"/><path fill="${rgbToHex(simulate(hexToRgb("#d7262b"), "deutan").map(Math.round))}" d="M24 2a22 22 0 0 1 0 44z"/></svg>`);
 
-const row = (g, base) => `<li data-name="${esc(g.name)}"><a class="go" href="${base}g/${g.id}/"><span class="name">${esc(g.name)}</span><span class="pcs">${g.colors.length ? colorsOf(g).map((c) => piece(g, c)).join("") : blank(g)}</span><span class="cue">${esc(g.use)}</span></a>
-<label class="own"><input type="checkbox" data-own="${g.id}"> 우리 집에 있어요</label></li>`;
+const grGame = (g, text) => grLink(`e/${encodeURIComponent(rank(g).slug)}`, text);
+const place = (g) => { const r = rank(g); return r ? `AI 추천 순서 ${grGame(g, `GenRank ${r.rank}번째`)}${r.prev ? (r.prev === r.rank ? ", 지난주와 같음" : `, 지난주 ${r.prev}번째`) : ""}` : ""; };
+const row = (g, base, note = "") => `<li data-name="${esc(g.name)}"><a class="go" href="${base}g/${g.id}/"><span class="name">${esc(g.name)}</span><span class="pcs">${g.colors.length ? colorsOf(g).map((c) => piece(g, c)).join("") : blank(g)}</span><span class="cue">${esc(g.use)}</span></a>
+<label class="own"><input type="checkbox" data-own="${g.id}"> 우리 집에 있어요</label><p class="who">${note}${place(g)}</p></li>`;
 const f = week.found;
 
 page("", {
   title: `${NAME}: 색각이상 아이와 할 보드게임 고르기`,
   desc: `색을 구별하기 어려운 아이 눈에 보드게임 말이 어떻게 보이는지 확인하고, 헷갈리는 색에 붙일 표시를 인쇄하세요. AI가 자주 추천하는 게임 ${games.length}개를 살폈습니다.`,
-  og: "home", shapes: games.map((g) => g.shape), cls: "home",
+  og: "home", script: "home.js", shapes: games.map((g) => g.shape), cls: "home",
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: NAME, url: SITE, inLanguage: "ko" },
-  main: (base) => `<section class="hero"><div class="say"><h1>아이 눈으로 빨간 조각을 찾아보세요</h1><p class="lead">색을 구별하기 어려운 아이와 할 보드게임을 고르는 부모를 위한 곳입니다. 어떤 색이 섞여 보이는지 확인하고, 말에 붙일 표시를 인쇄해 가세요.</p></div>
+  main: (base) => `<section class="hero"><div class="say"><h1>아이 눈으로 빨간 조각을 찾아보세요</h1><p class="lead">색을 구별하기 어려운 아이와 할 보드게임을 고르는 부모를 위한 곳입니다. 어떤 색이 섞여 보이는지 확인하고, 말에 붙일 표시를 인쇄해 가세요.</p><p class="btns"><a class="btn" href="#check">AI 추천 글 확인하기</a><a class="btn line" href="#games">게임 이름으로 찾기</a></p></div>
 <div class="look">${photo("blokus", base, true)}${eyePick("hero")}</div></section>
+<section id="check" class="check games"><h2>AI가 추천한 게임, 우리 아이도 할 수 있을까요?</h2>
+<p>AI에게 받은 추천 글을 그대로 붙여 넣으세요. 글에서 게임을 찾아 색을 모르면 막히는 게임을 짚어 드립니다. 글은 이 기기 밖으로 나가지 않습니다.</p>
+<textarea data-ask rows="5" aria-label="AI가 추천한 글" placeholder="예: 6살 아이와 하기 좋은 게임은 루미큐브, 할리갈리, 블로커스입니다."></textarea>
+<div class="btns"><button class="btn" type="button" data-check>확인하기</button><label class="sample">받은 글이 없다면 <select data-sample><option value="">이번 주 AI 답 골라 보기</option>${week.questions.map((q, i) => `<optgroup label="${esc(q.text)}">${q.answers.map((a, j) => (a.games.length ? `<option value="${i}/${j}">${esc(a.ai)}의 답</option>` : "")).join("")}</optgroup>`).join("")}</select></label></div>
+<p class="big" data-say role="status"></p><div data-result></div>
+<noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript>
+<details data-note><summary>AI에게 처음부터 이렇게 물어보세요</summary><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p></details>
+<p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p>
+<script type="application/json" id="known">${JSON.stringify({ games: ranked.map((g) => ({ id: g.id, need: g.need, names: namesOf(g), stick: g.colors.length > 1 })), groups: GROUPS.map(({ need, h }) => ({ need, h })), others: week.others, questions: week.questions.map(({ text, answers }) => ({ text, answers })) }).replace(/</g, "\\u003c")}</script></section>
 <section id="games" class="games"><h2>어떤 게임을 꺼내려고 하세요?</h2>
 <p>말마다 왼쪽 반은 내 눈, 오른쪽 반은 아이 눈으로 칠했습니다. 두 말의 오른쪽 반이 비슷하면 아이가 헷갈리는 색입니다. 게임은 ${grLink(`c/${week.category}`, `GenRank ${week.week} 측정 주`)}에 AI가 많이 추천한 순서로 놓았습니다.</p>
 <label class="find">게임 이름 <input type="search" data-find placeholder="루미큐브" autocomplete="off"></label>
@@ -116,7 +128,8 @@ ${GROUPS.map((gr) => { const l = ranked.filter((g) => g.need === gr.need); retur
 <section class="found"><h2>AI에게 물으면 이 이야기를 해 주지 않습니다</h2>
 <p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
 <p>${f.from}부터 ${f.to}까지 네 번 측정한 답을 셌습니다. <a href="${base}about/#count">어떻게 셌는지 보기</a></p>
-<h3>질문별로 AI가 권한 게임 보기</h3><ul class="qs">${week.questions.map((q) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a></li>`).join("")}</ul>${source}</section>
+<h3>AI가 권한, 색을 모르면 막히는 게임</h3><ul class="asked">${f.games.map(({ id, answers }) => { const g = games.find((x) => x.id === id); return `<li><a href="${base}g/${id}/">${esc(g.name)}</a><span>${f.answers}편 가운데 ${answers}편</span>${rank(g) ? `<span>${grGame(g, "GenRank에서 보기")}</span>` : ""}</li>`; }).join("")}</ul>
+<h3>질문별로 AI가 권한 게임 보기</h3><ul class="asked">${week.questions.map((q) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a><span>${grLink(`q/${q.slug}`, "GenRank에서 답 읽기")}</span></li>`).join("")}</ul>${source}</section>
 <div class="ownbar noprint" data-bar hidden><p>우리 집 게임 <b data-count>0</b>개</p><a class="btn" href="${base}stickers/">표시 만들기</a></div>`,
 });
 
@@ -142,7 +155,7 @@ for (const g of ranked) {
 <section class="letter" data-note><h2>같이 놀 어른에게 보낼 글</h2><blockquote data-text>우리 아이는 색을 구별하기 어려워요. “${esc(g.name)}” 할 때 ${worst && g.need !== "no" ? `${wa(worst.a.name)} ${worst.b.name} 색이 비슷해 보일 수 있어요. ` : "색 이름보다 모양이나 숫자로 말해 주시면 편해해요. "}${esc(g.act)}</blockquote><button class="btn line" data-copy>글 복사하기</button><p role="status"></p></section>
 ${g.need !== "no" ? `<section class="swap"><h2>대신 꺼내기 좋은 게임</h2><p>색을 몰라도 되는 게임입니다.</p><ul class="list">${swap.map((x) => row(x, base)).join("")}</ul></section>` : ""}
 <section class="ai"><h2>AI는 언제 이 게임을 권하나요?</h2>${r ? `<p>${week.week} 측정 주에 보드게임과 퍼즐 ${week.total}개 가운데 <a href="${GR}/e/${encodeURIComponent(r.slug)}">${r.rank}번째로 많이 추천</a>됐습니다.</p>` : `<p>${week.week} 측정 주에는 추천 상위 100개에 들지 않았습니다.</p>`}
-${qs.length ? `<ul class="asked">${qs.map(({ q, ais }) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a><span>${ais.join(", ")}</span></li>`).join("")}</ul>` : ""}${source}</section>`,
+${qs.length ? `<ul class="asked">${qs.map(({ q, ais }) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a><span>${ais.join(", ")}</span><span>${grLink(`q/${q.slug}`, "GenRank에서 답 읽기")}</span></li>`).join("")}</ul>` : ""}${source}</section>`,
   });
 }
 
@@ -154,7 +167,7 @@ for (const q of week.questions) {
     desc: `AI가 “${q.text}”에 권한 보드게임 가운데 색을 구별하기 어려운 아이도 그대로 할 수 있는 게임과 표시가 필요한 게임을 나눴습니다. ${week.week} 측정.`,
     og: `q-${q.slug}`, shapes: l.map((g) => g.shape), cls: "question",
     main: (base) => `<section class="qhead"><h1>${esc(q.text)}</h1><p class="big">AI ${q.answers.length}곳의 답에서 색을 확인한 게임 ${l.length}개를 찾았습니다. ${bad.length ? `이 가운데 ${bad.map((g) => g.name).join(", ")}${has(bad.at(-1).name) ? "은" : "는"} 색을 모르면 막힙니다.` : "색을 모르면 막히는 게임은 없습니다."}</p>${eyePick("q")}</section>
-${GROUPS.map((gr) => { const m = l.filter((g) => g.need === gr.need); return m.length ? `<section class="games"><h2>${gr.h}</h2><p>${gr.p}</p><ul class="list">${m.map((g) => row(g, base).replace("</a>", `</a><p class="who">${who(g).join(", ")}의 답에 나왔습니다.</p>`)).join("")}</ul></section>` : ""; }).join("")}
+${GROUPS.map((gr) => { const m = l.filter((g) => g.need === gr.need); return m.length ? `<section class="games"><h2>${gr.h}</h2><p>${gr.p}</p><ul class="list">${m.map((g) => row(g, base, `${who(g).join(", ")}의 답에 나왔습니다. `)).join("")}</ul></section>` : ""; }).join("")}
 <section class="more"><p><a href="${GR}/q/${q.slug}">AI가 쓴 답 전체를 GenRank에서 읽기</a></p><h2>다른 질문</h2><ul class="qs">${week.questions.filter((x) => x !== q).map((x) => `<li><a href="${base}q/${x.slug}/">${esc(x.text)}</a></li>`).join("")}</ul>${source}</section>
 <div class="ownbar noprint" data-bar hidden><p>우리 집 게임 <b data-count>0</b>개</p><a class="btn" href="${base}stickers/">표시 만들기</a></div>`,
   });
@@ -198,6 +211,7 @@ page("about/", {
 <h2 id="eye">아이 눈은 어떻게 흉내 냈나요?</h2><p>Machado, Oliveira, Fernandes가 2009년에 발표한 <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html">색각이상 변환 행렬</a>을 씁니다. 기본은 한 종류의 원뿔세포가 아예 일하지 않는 가장 심한 경우이고, 「가벼운 정도로 보기」는 0.6 단계입니다. 실제 아이가 보는 색은 사람마다 다르고 이 화면과 똑같지 않습니다. 파랑 쪽이 약한 드문 경우는 이 계산식이 잘 맞지 않아 넣지 않았습니다.</p>
 <h2>섞여 보인다는 기준은요?</h2><p>변환한 두 색의 차이를 CIEDE2000으로 재서 ${HARD}보다 작으면 “거의 같은 색으로 보입니다”, ${CLOSE}보다 작으면 “헷갈릴 수 있습니다”라고 적습니다. 공인된 기준이 없어 이 사이트가 정한 값입니다. 사진에서 잰 색이라고 적지 않은 게임은 색 이름에 맞춘 대표색을 썼습니다.</p>
 <h2 id="count">AI 답변은 어떻게 셌나요?</h2><p>GenRank가 「${grLink(`c/${week.category}`, "보드게임 및 퍼즐")}」 분야에서 물은 질문 ${week.questions.length}개에 AI가 쓴 답을 ${f.from}부터 ${f.to}까지 측정한 네 주치 ${f.answers}편 모았습니다. ${f.color}편에 “색”이라는 글자가 있었습니다. 이 사이트가 “색을 모르면 막히는 게임”으로 나눈 ${games.filter((g) => g.need === "yes").length}개 가운데 하나라도 권한 답이 ${f.risky}편입니다. 색각, 색약, 색을 구별하기 어렵다는 말이 있는 답은 ${f.access}편이었고, 색 구별을 익히기 좋다고만 적은 답은 넣지 않았습니다. 같은 질문을 주마다 다시 물은 답도 각각 한 편으로 셌습니다.</p>
+<h2>추천 글에서 게임은 어떻게 찾나요?</h2><p>글에 나온 게임 이름을 한글과 영어 표기로 견줍니다. 「할리갈리 주니어」처럼 다른 판은 색 구성이 다를 수 있어 살펴보지 못한 게임으로 적습니다. 이름이 잘못 적혀 있거나 흔하지 않은 표기면 놓칠 수 있으니, 결과에 없는 게임은 목록에서 직접 찾아보세요.</p>
 <h2>아직 살펴보지 못한 게임</h2><p>${week.week} 측정 주의 추천 상위 40개 가운데 색 구성을 확인하지 못했거나 같은 게임의 다른 판이라 뺀 항목입니다. ${week.unchecked.map((u) => `<a href="${GR}/e/${encodeURIComponent(u.slug)}">${esc(u.name)}</a>`).join(", ")}</p>
 <h2>사진</h2><ul>${Object.values(PHOTOS).map((p) => `<li><a href="${p.url}">${p.title}</a>, ${p.by}, <a href="${LICENSE(p.lic)}">${p.lic}</a></li>`).join("")}</ul><p>위키미디어 공용에서 960픽셀 크기로 받아 색 공간만 sRGB로 바꿨습니다. 아이 눈 사진은 원본과 같은 조건으로 쓸 수 있습니다.</p>
 <h2>만든 방법</h2><p>기획, 코드, 문장을 Claude Code(Claude Opus 5.6)로 만들었습니다. 게임 정보는 각 게임 페이지에 적은 자료에서 확인했습니다. 말 그림과 표시는 직접 그렸습니다. 글꼴은 Black Han Sans와 IBM Plex Sans KR이며 둘 다 SIL OFL 글꼴입니다. 게임 이름은 각 회사의 상표이고 이 사이트는 그 회사들과 관계가 없습니다.</p>${source}</article>`,

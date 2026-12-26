@@ -89,6 +89,13 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#000;flex:none}
 .ownbar{position:sticky;bottom:0;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px var(--pad);background:#000;color:#fff;z-index:5}
 .ownbar .btn{border-color:var(--go)}.ownbar .btn:hover{background:#fff}.ownbar .btn:hover{color:#000}
 
+/* AI 추천 글 확인 */
+textarea{display:block;width:100%;max-width:46em;padding:12px 14px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;font:400 18px/1.6 var(--body);resize:vertical}
+.check .btns{align-items:center}.sample{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.sample select{max-width:100%}
+[data-say]:empty,[data-result]:empty{display:none}
+[data-result]>*+*{margin-top:18px}[data-result] h3{margin-top:30px}
+details>*+*{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:8px 0}
+
 /* 알아낸 것 */
 .found{background:var(--paper)}
 .found h3{margin-top:40px}

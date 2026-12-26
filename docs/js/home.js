@@ -1,0 +1,48 @@
+// 첫 화면: 붙여 넣은 AI 추천 글에서 게임을 찾아 나눠 보여 준다.
+import { store } from "./site.js";
+import { findGames } from "./check.js";
+
+const $ = (s) => document.querySelector(s);
+const data = JSON.parse($("#known").textContent);
+const box = $("[data-ask]"), out = $("[data-result]"), say = $("[data-say]"), sample = $("[data-sample]");
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+function check(from) {
+  const text = box.value.trim();
+  out.replaceChildren();
+  if (!text) { say.textContent = "추천 글을 먼저 붙여 넣어 주세요."; store.set("ask", ""); return; }
+  const { ids, unknown } = findGames(text, data.games, data.others);
+  store.set("ask", text.slice(0, 20000));
+  const of = (need) => data.games.filter((g) => g.need === need && ids.includes(g.id)), bad = of("yes").length;
+  say.textContent = (from || "") + (ids.length
+    ? `살펴본 게임 ${ids.length}개를 찾았습니다. ${bad ? `${bad}개는 색을 모르면 막힙니다.` : "색을 모르면 막히는 게임은 없습니다."}`
+    : unknown.length ? "글에 나온 게임은 아직 살펴보지 못했습니다."
+    : "게임 이름을 찾지 못했습니다. 이름이 나오는 부분까지 붙여 넣거나, 아래 목록에서 찾아보세요.");
+  for (const { need, h } of data.groups) {
+    const games = of(need);
+    if (!games.length) continue;
+    // 아래 게임 목록에 있는 줄을 그대로 베껴 쓴다.
+    const list = el("ul", { className: "list" }, ...games.map((g) => {
+      const li = $(`#games li:has([data-own="${g.id}"])`).cloneNode(true);
+      li.removeAttribute("data-name");
+      li.hidden = false;
+      li.querySelector(".own").remove();
+      return li;
+    }));
+    out.append(el("h3", { textContent: h }), list);
+  }
+  const stick = data.games.filter((g) => ids.includes(g.id) && g.need !== "no" && g.stick).map((g) => g.id);
+  if (stick.length) out.append(el("a", { className: "btn", href: `stickers/?g=${stick}`, textContent: "이 게임들에 붙일 표시 만들기" }));
+  if (unknown.length) out.append(el("p", {}, `아직 살펴보지 못한 게임: ${unknown.join(", ")}. `, el("a", { href: "photo/", textContent: "사진을 찍어 직접 확인" }), "해 보세요."));
+}
+
+$("[data-check]").addEventListener("click", () => check());
+box.addEventListener("paste", () => setTimeout(check));
+sample.addEventListener("change", () => {
+  if (!sample.value) return;
+  const [q, a] = sample.value.split("/").map(Number), { text, answers } = data.questions[q];
+  box.value = `${answers[a].ai}, “${text}”\n${answers[a].games.map((id) => data.games.find((g) => g.id === id).names[0]).join(", ")}`;
+  check();
+});
+box.value = store.get("ask") || "";
+if (box.value) check("지난번에 확인한 글입니다. ");

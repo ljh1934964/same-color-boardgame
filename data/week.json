@@ -5,136 +5,163 @@
  "ranks": {
   "halli-galli": {
    "rank": 1,
+   "prev": 2,
    "slug": "할리갈리",
    "name": "할리갈리"
   },
   "spot-it": {
    "rank": 2,
+   "prev": 1,
    "slug": "스팟-잇",
    "name": "스팟 잇!"
   },
   "da-vinci-code": {
    "rank": 3,
+   "prev": 3,
    "slug": "다빈치-코드",
    "name": "다빈치 코드"
   },
   "penguin-trap": {
    "rank": 4,
+   "prev": 6,
    "slug": "펭귄-얼음-깨기",
    "name": "펭귄 얼음 깨기"
   },
   "splendor": {
    "rank": 5,
+   "prev": 8,
    "slug": "스플렌더",
    "name": "스플렌더"
   },
   "uno": {
    "rank": 6,
+   "prev": 4,
    "slug": "우노",
    "name": "우노"
   },
   "rummikub": {
    "rank": 7,
+   "prev": 5,
    "slug": "루미큐브",
    "name": "루미큐브"
   },
   "ubongo": {
    "rank": 8,
+   "prev": 7,
    "slug": "우봉고",
    "name": "우봉고"
   },
   "dixit": {
    "rank": 9,
+   "prev": 9,
    "slug": "딕싯",
    "name": "딕싯"
   },
   "blokus": {
    "rank": 10,
+   "prev": 11,
    "slug": "blokus-2",
    "name": "Blokus"
   },
   "first-orchard": {
    "rank": 11,
+   "prev": 10,
    "slug": "first-orchard-2",
    "name": "First Orchard"
   },
   "outfoxed": {
    "rank": 13,
+   "prev": 14,
    "slug": "outfoxed-2",
    "name": "Outfoxed!"
   },
   "jenga": {
    "rank": 14,
+   "prev": 13,
    "slug": "젠가",
    "name": "젠가"
   },
   "qwirkle": {
    "rank": 15,
+   "prev": 18,
    "slug": "qwirkle-2",
    "name": "Qwirkle"
   },
   "zingo": {
    "rank": 17,
+   "prev": 16,
    "slug": "zingo-2",
    "name": "Zingo!"
   },
   "loopin-louie": {
    "rank": 21,
+   "prev": 28,
    "slug": "루핑루이",
    "name": "루핑루이"
   },
   "ticket-to-ride-europe": {
    "rank": 23,
+   "prev": 21,
    "slug": "티켓투라이드-유럽",
    "name": "티켓투라이드 유럽"
   },
   "catan": {
    "rank": 26,
+   "prev": 22,
    "slug": "카탄",
    "name": "카탄"
   },
   "codenames": {
    "rank": 27,
+   "prev": 25,
    "slug": "코드네임",
    "name": "코드네임"
   },
   "azul": {
    "rank": 28,
+   "prev": 33,
    "slug": "아줄",
    "name": "아줄"
   },
   "great-dalmuti": {
    "rank": 30,
+   "prev": 26,
    "slug": "달무티",
    "name": "달무티"
   },
   "serpentina": {
    "rank": 33,
+   "prev": 39,
    "slug": "서펜티나",
    "name": "서펜티나"
   },
   "pandemic": {
    "rank": 34,
+   "prev": 34,
    "slug": "팬데믹",
    "name": "팬데믹"
   },
   "kingdomino": {
    "rank": 38,
+   "prev": 46,
    "slug": "킹도미노",
    "name": "킹도미노"
   },
   "candy-land": {
    "rank": 63,
+   "prev": 71,
    "slug": "candy-land-2",
    "name": "Candy Land"
   },
   "set": {
    "rank": 65,
+   "prev": 68,
    "slug": "세트",
    "name": "세트"
   },
   "hanabi": {
    "rank": 79,
+   "prev": 110,
    "slug": "하나비-보드게임",
    "name": "하나비 (보드게임)"
   }
@@ -571,7 +598,41 @@
   "color": 116,
   "access": 1,
   "risky": 85,
-  "riskyAccess": 1
+  "riskyAccess": 1,
+  "games": [
+   {
+    "id": "rummikub",
+    "answers": 43
+   },
+   {
+    "id": "blokus",
+    "answers": 26
+   },
+   {
+    "id": "first-orchard",
+    "answers": 16
+   },
+   {
+    "id": "qwirkle",
+    "answers": 14
+   },
+   {
+    "id": "serpentina",
+    "answers": 6
+   },
+   {
+    "id": "candy-land",
+    "answers": 4
+   },
+   {
+    "id": "set",
+    "answers": 4
+   },
+   {
+    "id": "hanabi",
+    "answers": 3
+   }
+  ]
  },
  "unchecked": [
   {
@@ -630,5 +691,74 @@
    "name": "Animal Upon Animal",
    "slug": "animal-upon-animal-2"
   }
+ ],
+ "others": [
+  "할리갈리 주니어",
+  "꼬마돼지 서커스",
+  "퍼니 버니",
+  "꼬치의 달인",
+  "치킨 차차",
+  "ThinkFun Rush Hour",
+  "Dobble Kids",
+  "딕싯 키즈",
+  "로스트 시티",
+  "도블 동물",
+  "원카드",
+  "개구리 사탕 먹기",
+  "애들랜드 흔들흔들 피자토핑",
+  "Animal Upon Animal",
+  "컬러 코드",
+  "고 피시",
+  "고피쉬",
+  "카르카손",
+  "라비린스",
+  "카탄 주니어",
+  "타코 캣 고트 치즈 피자",
+  "꼬마오리 첫나들이",
+  "젝스님트",
+  "상어 아일랜드",
+  "패치워크",
+  "로리의 스토리큐브",
+  "Ubongo Junior",
+  "우봉고 미니",
+  "티켓 투 라이드: 퍼스트 저니",
+  "티켓 투 라이드: 유령 열차",
+  "쏙쏙 키재기 벌레",
+  "텔레스트레이션",
+  "러시아워 주니어",
+  "보난자",
+  "코잉스",
+  "쿼비츠 주니어",
+  "럭키키티",
+  "도블 동물원",
+  "아빠놀이카드",
+  "도토리산",
+  "숨바꼭질 달리기",
+  "스컬킹",
+  "훗 부엉이 훗",
+  "캣츠 런",
+  "할리갈리 딜럭스",
+  "해피 패밀리",
+  "큐비시모",
+  "스파팅톤",
+  "자이푸르",
+  "스킵피티",
+  "러브레터",
+  "Halli Galli Cups",
+  "슬리핑 퀸즈",
+  "Rory's Story Cubes",
+  "The Mind",
+  "고피쉬 학습 버전",
+  "푸시푸시",
+  "티켓 투 라이드: 첫 여정",
+  "펭글루",
+  "라벤스부르거 ‘테디 믹스 앤 매치’",
+  "루미큐브 주니어",
+  "빙글빙글 오리유치원",
+  "셈셈 피자가게",
+  "한글여행 기억력 게임",
+  "메모리덕",
+  "고고페이스 루빅큐브",
+  "햄버거 타이쿤"
  ]
 }

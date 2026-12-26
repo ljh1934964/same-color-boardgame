@@ -6,6 +6,6 @@
   "scripts": {
     "week": "node fetch.mjs && node build.mjs",
     "build": "node build.mjs",
-    "test": "node test/color.test.mjs && node test/photo.test.mjs && node test/data.test.mjs"
+    "test": "node test/color.test.mjs && node test/photo.test.mjs && node test/check.test.mjs && node test/data.test.mjs"
   }
 }

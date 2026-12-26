@@ -65,12 +65,16 @@ const found = {
   risky: risky.length,
   riskyAccess: risky.filter((a) => ACCESS.test(a.text)).length,
 };
+// 막히는 게임마다 권한 답이 몇 편인지
+found.games = [...need].map((id) => ({ id, answers: all.filter((a) => a.games.includes(id)).length })).filter((x) => x.answers).sort((a, b) => b.answers - a.answers);
 const ranks = {};
 for (const r of ranking.rankings) {
   const g = byslug.get(r.slug);
-  if (g && !ranks[g.id]) ranks[g.id] = { rank: r.rank, slug: r.slug, name: r.name };
+  if (g && !ranks[g.id]) ranks[g.id] = { rank: r.rank, prev: r.previous_rank, slug: r.slug, name: r.name };
 }
+// 붙여 넣은 글에서 알아볼, 아직 살펴보지 못한 게임 이름. 회사 이름과, 다른 뜻으로도 쓰이는 두 글자 이름은 뺀다.
+const others = [...new Set(ranking.rankings.filter((r) => !byslug.has(r.slug) && r.name !== "코리아보드게임즈").map((r) => r.name.replace(/\s*\(.*\)/, "")))].filter((n) => n.replace(/\s/g, "").length > 2);
 const unchecked = ranking.rankings.slice(0, 40).filter((r) => !byslug.has(r.slug)).map((r) => ({ name: r.name, slug: r.slug }));
-writeFileSync(here("./data/week.json"), JSON.stringify({ week: latest, category: CATEGORY, total: ranking.total, ranks, questions, found, unchecked }, null, 1) + "\n");
+writeFileSync(here("./data/week.json"), JSON.stringify({ week: latest, category: CATEGORY, total: ranking.total, ranks, questions, found, unchecked, others }, null, 1) + "\n");
 console.log(latest, found, `질문 ${questions.length}개, 게임 ${Object.keys(ranks).length}/${games.length}개`);
 if (process.argv.includes("--show")) for (const a of all) { const m = a.text.match(new RegExp(".{0,60}(?:" + ACCESS.source + ").{0,60}")); if (m) console.log("-", a.ai, m[0]); }
