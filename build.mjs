@@ -102,6 +102,8 @@ const place = (g) => { const r = rank(g); return r ? `AI 추천 순서 ${grGame(
 const row = (g, base, note = "", own = true) => `<li data-id="${g.id}" data-name="${esc(g.name)}"><a class="go" href="${base}g/${g.id}/"><span class="name">${esc(g.name)}</span><span class="pcs">${g.colors.length ? colorsOf(g).map((c) => piece(g, c)).join("") : blank(g)}</span><span class="cue">${esc(g.use)}</span></a>
 ${own ? `<label class="own"><input type="checkbox" data-own="${g.id}"> 우리 집에 있어요</label>` : ""}<p class="who">${note}${place(g)}</p></li>`;
 const f = week.found;
+// 추천 상위 40위 안에서 지난주보다 순서가 크게 바뀐 게임. 새 측정 주를 받을 때마다 달라진다.
+const moved = ranked.filter((g) => rank(g)?.rank <= 40 && rank(g).prev && rank(g).prev !== rank(g).rank).sort((a, b) => Math.abs(rank(b).prev - rank(b).rank) - Math.abs(rank(a).prev - rank(a).rank)).slice(0, 5);
 const bar = (base) => `<div class="ownbar noprint" data-bar hidden><p>우리 집 게임 <b data-count>0</b>개</p><p class="btns"><a class="btn" href="${base}stickers/">표시 만들기</a><a class="btn line" href="${base}gift/">선물 목록</a></p></div>`;
 // 첫 화면의 추천 글 확인이 쓰는 자료
 writeFileSync(here("./docs/known.json"), JSON.stringify({ games: ranked.map((g) => ({ id: g.id, need: g.need, names: namesOf(g), stick: g.colors.length > 1 })), groups: GROUPS.map(({ need, h }) => ({ need, h })), others: week.others, questions: week.questions.map(({ text, answers }) => ({ text, answers })) }));
@@ -125,10 +127,15 @@ page("", {
 <p>AI에게 받은 추천 글을 그대로 붙여 넣으세요. 글에서 게임을 찾아 색을 모르면 막히는 게임을 짚어 드립니다. 글은 이 기기 밖으로 나가지 않습니다.</p>
 <textarea data-ask rows="5" aria-label="AI가 추천한 글" placeholder="예: 6살 아이와 하기 좋은 게임은 루미큐브, 할리갈리, 블로커스입니다."></textarea>
 <div class="btns"><button class="btn" type="button" data-check>확인하기</button><label class="sample">받은 글이 없다면 <select data-sample><option value="">이번 주 AI 답 골라 보기</option>${week.questions.map((q, i) => `<optgroup label="${esc(q.text)}">${q.answers.map((a, j) => (a.games.length ? `<option value="${i}/${j}">${esc(a.ai)}의 답</option>` : "")).join("")}</optgroup>`).join("")}</select></label></div>
-<p class="big" data-say role="status"></p><div data-result></div>
+<p class="big" data-say role="status" data-slow="게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다." data-fail="게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 「확인하기」를 다시 눌러 주세요. 아래 게임 목록은 그대로 볼 수 있습니다."></p><div data-result></div>
 <noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript>
 <details data-note><summary>AI에게 처음부터 이렇게 물어보세요</summary><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p></details>
 <p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
+${moved.length ? `<section class="moved" data-moved="${week.week}"><h2>이번 주에 순서가 크게 바뀐 추천</h2>
+<p class="big" data-back role="status" hidden></p>
+<p>AI가 추천하는 순서는 매주 바뀝니다. 추천 상위 40개 안에서 크게 움직인 게임입니다. 사기 전에 아이가 할 수 있는지 먼저 보세요.</p>
+<ul class="asked">${moved.map((g) => `<li><a href="${base}g/${g.id}/">${esc(g.name)}</a><span>${rank(g).prev}번째에서 ${grGame(g, `${rank(g).rank}번째`)}로</span><span>${groupOf(g).v}</span></li>`).join("")}</ul>
+<p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주와 그 앞 주를 견줬습니다.</p></section>` : ""}
 <section class="found"><h2>AI에게 물으면 이 이야기를 해 주지 않습니다</h2>
 <p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
 ${dots}

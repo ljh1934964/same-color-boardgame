@@ -10,7 +10,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 let data;
 async function load() {
   if (data) return true;
-  const slow = setTimeout(() => { say.textContent = "게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다."; }, 1200);
+  const slow = setTimeout(() => { say.textContent = say.dataset.slow; }, 1200);
   try {
     const res = await fetch("known.json", { signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(res.status);
@@ -19,7 +19,7 @@ async function load() {
   } catch (e) {
     console.warn("known.json", e);
     out.replaceChildren();
-    say.textContent = "게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 「확인하기」를 다시 눌러 주세요. 아래 게임 목록은 그대로 볼 수 있습니다.";
+    say.textContent = say.dataset.fail;
     return false;
   } finally { clearTimeout(slow); }
 }
@@ -64,3 +64,14 @@ sample.addEventListener("change", async () => {
 });
 box.value = store.get("ask") || "";
 if (box.value) check("지난번에 확인한 글입니다. ");
+
+// 지난번에 왔을 때와 측정 주가 다르면 새 자료가 나왔다고 알린다.
+const moved = $("[data-moved]");
+if (moved) {
+  const seen = store.get("week"), back = $("[data-back]");
+  if (seen && seen < moved.dataset.moved) {
+    back.textContent = "지난번에 오신 뒤 새로 측정한 자료입니다.";
+    back.hidden = false;
+  }
+  store.set("week", moved.dataset.moved);
+}
