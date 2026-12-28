@@ -1,17 +1,17 @@
 {
- "week": "2026-12-20",
+ "week": "2026-12-27",
  "category": "products-baby-boardgames",
- "total": 410,
+ "total": 424,
  "ranks": {
   "halli-galli": {
    "rank": 1,
-   "prev": 2,
+   "prev": 1,
    "slug": "할리갈리",
    "name": "할리갈리"
   },
   "spot-it": {
    "rank": 2,
-   "prev": 1,
+   "prev": 2,
    "slug": "스팟-잇",
    "name": "스팟 잇!"
   },
@@ -23,33 +23,33 @@
   },
   "penguin-trap": {
    "rank": 4,
-   "prev": 6,
+   "prev": 4,
    "slug": "펭귄-얼음-깨기",
    "name": "펭귄 얼음 깨기"
   },
-  "splendor": {
+  "ubongo": {
    "rank": 5,
    "prev": 8,
+   "slug": "우봉고",
+   "name": "우봉고"
+  },
+  "splendor": {
+   "rank": 6,
+   "prev": 5,
    "slug": "스플렌더",
    "name": "스플렌더"
   },
-  "uno": {
-   "rank": 6,
-   "prev": 4,
-   "slug": "우노",
-   "name": "우노"
-  },
   "rummikub": {
    "rank": 7,
-   "prev": 5,
+   "prev": 7,
    "slug": "루미큐브",
    "name": "루미큐브"
   },
-  "ubongo": {
+  "uno": {
    "rank": 8,
-   "prev": 7,
-   "slug": "우봉고",
-   "name": "우봉고"
+   "prev": 6,
+   "slug": "우노",
+   "name": "우노"
   },
   "dixit": {
    "rank": 9,
@@ -59,111 +59,105 @@
   },
   "blokus": {
    "rank": 10,
-   "prev": 11,
+   "prev": 10,
    "slug": "blokus-2",
    "name": "Blokus"
   },
-  "first-orchard": {
-   "rank": 11,
-   "prev": 10,
-   "slug": "first-orchard-2",
-   "name": "First Orchard"
-  },
   "outfoxed": {
-   "rank": 13,
-   "prev": 14,
+   "rank": 11,
+   "prev": 13,
    "slug": "outfoxed-2",
    "name": "Outfoxed!"
   },
-  "jenga": {
-   "rank": 14,
-   "prev": 13,
-   "slug": "젠가",
-   "name": "젠가"
-  },
-  "qwirkle": {
-   "rank": 15,
-   "prev": 18,
-   "slug": "qwirkle-2",
-   "name": "Qwirkle"
+  "first-orchard": {
+   "rank": 12,
+   "prev": 11,
+   "slug": "first-orchard-2",
+   "name": "First Orchard"
   },
   "zingo": {
-   "rank": 17,
-   "prev": 16,
+   "rank": 14,
+   "prev": 17,
    "slug": "zingo-2",
    "name": "Zingo!"
   },
+  "qwirkle": {
+   "rank": 15,
+   "prev": 15,
+   "slug": "qwirkle-2",
+   "name": "Qwirkle"
+  },
+  "jenga": {
+   "rank": 16,
+   "prev": 14,
+   "slug": "젠가",
+   "name": "젠가"
+  },
   "loopin-louie": {
-   "rank": 21,
-   "prev": 28,
+   "rank": 18,
+   "prev": 21,
    "slug": "루핑루이",
    "name": "루핑루이"
   },
-  "ticket-to-ride-europe": {
-   "rank": 23,
-   "prev": 21,
-   "slug": "티켓투라이드-유럽",
-   "name": "티켓투라이드 유럽"
-  },
-  "catan": {
-   "rank": 26,
-   "prev": 22,
-   "slug": "카탄",
-   "name": "카탄"
+  "kingdomino": {
+   "rank": 21,
+   "prev": 38,
+   "slug": "킹도미노",
+   "name": "킹도미노"
   },
   "codenames": {
-   "rank": 27,
-   "prev": 25,
+   "rank": 24,
+   "prev": 27,
    "slug": "코드네임",
    "name": "코드네임"
   },
-  "azul": {
-   "rank": 28,
-   "prev": 33,
-   "slug": "아줄",
-   "name": "아줄"
-  },
-  "great-dalmuti": {
-   "rank": 30,
-   "prev": 26,
-   "slug": "달무티",
-   "name": "달무티"
+  "ticket-to-ride-europe": {
+   "rank": 25,
+   "prev": 23,
+   "slug": "티켓투라이드-유럽",
+   "name": "티켓투라이드 유럽"
   },
   "serpentina": {
-   "rank": 33,
-   "prev": 39,
+   "rank": 28,
+   "prev": 33,
    "slug": "서펜티나",
    "name": "서펜티나"
   },
+  "great-dalmuti": {
+   "rank": 29,
+   "prev": 30,
+   "slug": "달무티",
+   "name": "달무티"
+  },
+  "catan": {
+   "rank": 30,
+   "prev": 26,
+   "slug": "카탄",
+   "name": "카탄"
+  },
+  "azul": {
+   "rank": 35,
+   "prev": 28,
+   "slug": "아줄",
+   "name": "아줄"
+  },
   "pandemic": {
-   "rank": 34,
+   "rank": 42,
    "prev": 34,
    "slug": "팬데믹",
    "name": "팬데믹"
   },
-  "kingdomino": {
-   "rank": 38,
-   "prev": 46,
-   "slug": "킹도미노",
-   "name": "킹도미노"
-  },
   "candy-land": {
-   "rank": 63,
-   "prev": 71,
+   "rank": 62,
+   "prev": 63,
    "slug": "candy-land-2",
    "name": "Candy Land"
   },
   "set": {
-   "rank": 65,
-   "prev": 68,
+   "rank": 63,
+   "prev": 65,
    "slug": "세트",
    "name": "세트"
-  },
-  "hanabi": {
-   "rank": 79,
-   "prev": 110,
-   "slug": "하나비-보드게임",
-   "name": "하나비 (보드게임)"
   }
  },
  "questions": [
@@ -176,59 +170,64 @@
      "games": [
       "halli-galli",
       "spot-it",
-      "outfoxed",
       "jenga",
+      "outfoxed",
       "ticket-to-ride-europe",
       "splendor",
+      "da-vinci-code",
       "catan",
-      "uno",
       "codenames",
-      "rummikub"
+      "uno"
      ]
     },
     {
      "ai": "Gemini 3.5 Flash-Lite",
      "games": [
       "halli-galli",
-      "outfoxed",
-      "splendor",
-      "dixit",
-      "rummikub"
+      "spot-it",
+      "da-vinci-code",
+      "ubongo",
+      "kingdomino"
      ]
     },
     {
      "ai": "GPT-6 Luna",
      "games": [
-      "loopin-louie",
-      "halli-galli",
-      "rummikub",
-      "splendor"
+      "spot-it",
+      "blokus",
+      "kingdomino"
      ]
     },
     {
      "ai": "Google AI Overviews",
      "games": [
-      "halli-galli",
-      "zingo",
       "spot-it",
+      "halli-galli",
       "rummikub",
-      "da-vinci-code"
+      "da-vinci-code",
+      "ubongo",
+      "splendor",
+      "ticket-to-ride-europe",
+      "great-dalmuti"
      ]
     },
     {
      "ai": "Naver AI Tab",
      "games": [
       "loopin-louie",
-      "great-dalmuti",
       "uno",
+      "great-dalmuti",
       "spot-it"
      ]
     },
     {
      "ai": "Naver AI Briefing",
      "games": [
-      "qwirkle",
-      "da-vinci-code"
+      "da-vinci-code",
+      "spot-it",
+      "ubongo",
+      "codenames",
+      "qwirkle"
      ]
     }
    ]
@@ -242,36 +241,38 @@
      "games": [
       "halli-galli",
       "spot-it",
-      "rummikub",
       "ubongo",
       "splendor",
       "catan",
-      "dixit"
+      "dixit",
+      "uno"
      ]
     },
     {
      "ai": "Gemini 3.5 Flash-Lite",
      "games": [
-      "ubongo",
-      "da-vinci-code",
       "halli-galli",
-      "splendor",
-      "blokus"
+      "da-vinci-code",
+      "blokus",
+      "kingdomino"
      ]
     },
     {
      "ai": "GPT-6 Luna",
      "games": [
       "spot-it",
-      "kingdomino"
+      "halli-galli",
+      "qwirkle",
+      "rummikub"
      ]
     },
     {
      "ai": "Google AI Overviews",
      "games": [
       "spot-it",
-      "ubongo",
+      "blokus",
       "da-vinci-code",
+      "rummikub",
       "splendor"
      ]
     },
@@ -285,9 +286,10 @@
      "ai": "Naver AI Briefing",
      "games": [
       "da-vinci-code",
-      "rummikub",
+      "ubongo",
       "halli-galli",
-      "ubongo"
+      "rummikub",
+      "kingdomino"
      ]
     }
    ]
@@ -302,70 +304,31 @@
       "loopin-louie",
       "spot-it",
       "halli-galli",
-      "great-dalmuti",
+      "ubongo",
+      "jenga",
+      "penguin-trap",
       "dixit",
-      "blokus",
-      "da-vinci-code"
+      "outfoxed"
      ]
     },
     {
      "ai": "Gemini 3.5 Flash-Lite",
      "games": [
       "outfoxed",
-      "penguin-trap",
-      "zingo"
+      "penguin-trap"
      ]
     },
     {
      "ai": "GPT-6 Luna",
-     "games": [
-      "zingo"
-     ]
-    },
-    {
-     "ai": "Google AI Overviews",
-     "games": [
-      "zingo"
-     ]
-    },
-    {
-     "ai": "Naver AI Tab",
-     "games": []
-    },
-    {
-     "ai": "Naver AI Briefing",
-     "games": [
-      "spot-it",
-      "penguin-trap",
-      "jenga"
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "baby-boardgames-best-toddler-boardgames",
-   "text": "3세 4세 아이 첫 보드게임으로 좋은 거 추천해 줘",
-   "answers": [
-    {
-     "ai": "Claude Haiku 5.5",
-     "games": []
-    },
-    {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "games": [
-      "first-orchard"
-     ]
-    },
-    {
-     "ai": "GPT-6 Luna",
-     "games": [
-      "first-orchard"
-     ]
-    },
-    {
-     "ai": "Google AI Overviews",
      "games": [
       "first-orchard",
+      "zingo"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "spot-it",
       "penguin-trap"
      ]
     },
@@ -376,8 +339,52 @@
     {
      "ai": "Naver AI Briefing",
      "games": [
+      "spot-it",
+      "halli-galli",
+      "jenga",
+      "penguin-trap"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-toddler-boardgames",
+   "text": "3세 4세 아이 첫 보드게임으로 좋은 거 추천해 줘",
+   "answers": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "games": [
+      "spot-it",
+      "halli-galli",
       "penguin-trap",
-      "spot-it"
+      "loopin-louie"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "games": [
+      "first-orchard"
+     ]
+    },
+    {
+     "ai": "GPT-6 Luna",
+     "games": []
+    },
+    {
+     "ai": "Google AI Overviews",
+     "games": [
+      "spot-it",
+      "candy-land"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "games": []
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "games": [
+      "penguin-trap"
      ]
     }
    ]
@@ -389,42 +396,46 @@
     {
      "ai": "Claude Haiku 5.5",
      "games": [
-      "codenames",
-      "halli-galli",
-      "pandemic",
       "splendor",
       "azul",
+      "ticket-to-ride-europe",
+      "halli-galli",
+      "da-vinci-code",
+      "codenames",
+      "pandemic",
       "penguin-trap"
      ]
     },
     {
      "ai": "Gemini 3.5 Flash-Lite",
      "games": [
-      "da-vinci-code"
+      "da-vinci-code",
+      "kingdomino",
+      "splendor",
+      "rummikub"
      ]
     },
     {
      "ai": "GPT-6 Luna",
      "games": [
-      "halli-galli"
+      "uno",
+      "da-vinci-code",
+      "great-dalmuti"
      ]
     },
     {
      "ai": "Google AI Overviews",
      "games": [
-      "halli-galli",
-      "kingdomino"
+      "spot-it",
+      "da-vinci-code"
      ]
     },
     {
      "ai": "Naver AI Tab",
      "games": [
       "great-dalmuti",
-      "uno",
-      "da-vinci-code",
       "loopin-louie",
-      "splendor",
-      "ubongo"
+      "da-vinci-code"
      ]
     },
     {
@@ -440,42 +451,43 @@
     {
      "ai": "Claude Haiku 5.5",
      "games": [
+      "serpentina",
+      "zingo",
       "penguin-trap",
       "halli-galli",
       "uno",
-      "da-vinci-code",
-      "serpentina"
+      "da-vinci-code"
      ]
     },
     {
      "ai": "Gemini 3.5 Flash-Lite",
      "games": [
       "halli-galli",
-      "da-vinci-code",
       "uno",
-      "penguin-trap",
-      "serpentina"
+      "da-vinci-code"
      ]
     },
     {
      "ai": "GPT-6 Luna",
      "games": [
-      "halli-galli",
-      "uno"
+      "serpentina"
      ]
     },
     {
      "ai": "Google AI Overviews",
      "games": [
-      "uno",
-      "spot-it"
+      "halli-galli",
+      "spot-it",
+      "penguin-trap"
      ]
     },
     {
      "ai": "Naver AI Tab",
      "games": [
       "uno",
-      "spot-it"
+      "spot-it",
+      "serpentina",
+      "halli-galli"
      ]
     },
     {
@@ -483,8 +495,7 @@
      "games": [
       "halli-galli",
       "spot-it",
-      "penguin-trap",
-      "uno"
+      "penguin-trap"
      ]
     }
    ]
@@ -496,16 +507,13 @@
     {
      "ai": "Claude Haiku 5.5",
      "games": [
-      "halli-galli",
       "spot-it",
-      "hanabi"
+      "halli-galli"
      ]
     },
     {
      "ai": "Gemini 3.5 Flash-Lite",
-     "games": [
-      "spot-it"
-     ]
+     "games": []
     },
     {
      "ai": "GPT-6 Luna",
@@ -513,7 +521,9 @@
     },
     {
      "ai": "Google AI Overviews",
-     "games": []
+     "games": [
+      "spot-it"
+     ]
     },
     {
      "ai": "Naver AI Tab",
@@ -532,16 +542,12 @@
     {
      "ai": "Claude Haiku 5.5",
      "games": [
-      "spot-it",
-      "halli-galli",
-      "qwirkle",
-      "blokus",
-      "set",
       "rummikub",
+      "blokus",
+      "qwirkle",
+      "splendor",
       "dixit",
-      "hanabi",
-      "azul",
-      "ticket-to-ride-europe"
+      "spot-it"
      ]
     },
     {
@@ -549,81 +555,72 @@
      "games": [
       "ubongo",
       "da-vinci-code",
-      "blokus",
-      "spot-it"
+      "rummikub"
      ]
     },
     {
      "ai": "GPT-6 Luna",
      "games": [
+      "first-orchard",
       "outfoxed",
-      "qwirkle",
-      "blokus",
       "dixit"
      ]
     },
     {
      "ai": "Google AI Overviews",
-     "games": [
-      "ubongo",
-      "dixit"
-     ]
+     "games": []
     },
     {
      "ai": "Naver AI Tab",
-     "games": [
-      "ubongo",
-      "loopin-louie",
-      "da-vinci-code"
-     ]
+     "games": []
     },
     {
      "ai": "Naver AI Briefing",
      "games": [
-      "rummikub",
-      "dixit",
-      "splendor",
-      "halli-galli",
+      "ubongo",
       "blokus",
-      "zingo"
+      "splendor",
+      "dixit",
+      "halli-galli",
+      "spot-it"
      ]
     }
    ]
   }
  ],
  "found": {
-  "from": "2026-11-29",
-  "to": "2026-12-20",
-  "answers": 208,
-  "color": 116,
+  "from": "2026-12-06",
+  "to": "2026-12-27",
+  "answers": 192,
+  "color": 100,
   "access": 1,
-  "risky": 85,
+  "risky": 74,
   "riskyAccess": 1,
-  "marks": "1111011100011101120010101011000110110110011100111111100000000000001010100100000111000110001111000111110000000000100010000001000100110000101000001010101000001000000000000000001000000011100110010111100111111111",
+  "marks": "001101111101110001110112011101110001101101100111001000100000000000001010010100011100011000111100010000000000001000100000101010110000101000001010000000100000000000000000111001111001100101111001",
   "games": [
    {
     "id": "rummikub",
-    "answers": 43
+    "answers": 33
    },
    {
     "id": "blokus",
-    "answers": 26
+    "answers": 23
    },
    {
     "id": "first-orchard",
-    "answers": 16
+    "answers": 13
    },
    {
     "id": "qwirkle",
-    "answers": 14
+    "answers": 13
    },
    {
     "id": "serpentina",
-    "answers": 6
+    "answers": 8
    },
    {
     "id": "candy-land",
-    "answers": 4
+    "answers": 5
    },
    {
     "id": "set",
@@ -631,7 +628,7 @@
    },
    {
     "id": "hanabi",
-    "answers": 3
+    "answers": 2
    }
   ]
  },
@@ -639,6 +636,14 @@
   {
    "name": "할리갈리 주니어",
    "slug": "할리갈리-주니어"
+  },
+  {
+   "name": "꼬치의 달인",
+   "slug": "꼬치의-달인"
+  },
+  {
+   "name": "ThinkFun Rush Hour",
+   "slug": "thinkfun-rush-hour"
   },
   {
    "name": "꼬마돼지 서커스",
@@ -649,117 +654,121 @@
    "slug": "퍼니-버니"
   },
   {
-   "name": "꼬치의 달인",
-   "slug": "꼬치의-달인"
-  },
-  {
-   "name": "치킨 차차",
-   "slug": "치킨-차차"
-  },
-  {
-   "name": "ThinkFun Rush Hour",
-   "slug": "thinkfun-rush-hour"
-  },
-  {
-   "name": "Dobble Kids",
-   "slug": "dobble-kids"
-  },
-  {
    "name": "딕싯 키즈",
    "slug": "딕싯-키즈"
-  },
-  {
-   "name": "로스트 시티",
-   "slug": "로스트-시티"
-  },
-  {
-   "name": "도블 동물",
-   "slug": "도블-동물"
   },
   {
    "name": "원카드",
    "slug": "원카드"
   },
   {
-   "name": "개구리 사탕 먹기",
-   "slug": "개구리-사탕-먹기"
+   "name": "로스트 시티",
+   "slug": "로스트-시티"
   },
   {
-   "name": "애들랜드 흔들흔들 피자토핑",
-   "slug": "애들랜드-흔들흔들-피자토핑"
+   "name": "우봉고 미니",
+   "slug": "우봉고-미니"
   },
   {
-   "name": "Animal Upon Animal",
-   "slug": "animal-upon-animal-2"
+   "name": "Dobble Kids",
+   "slug": "dobble-kids"
+  },
+  {
+   "name": "치킨 차차",
+   "slug": "치킨-차차"
+  },
+  {
+   "name": "티켓 투 라이드: 퍼스트 저니",
+   "slug": "티켓-투-라이드-퍼스트-저니"
+  },
+  {
+   "name": "러시아워 주니어",
+   "slug": "러시아워-주니어"
+  },
+  {
+   "name": "상어 아일랜드",
+   "slug": "shark-island-board-game"
+  },
+  {
+   "name": "카르카손",
+   "slug": "카르카손"
+  },
+  {
+   "name": "고피쉬 (게임)",
+   "slug": "go-fish-card-game"
   }
  ],
  "others": [
   "할리갈리 주니어",
+  "꼬치의 달인",
+  "ThinkFun Rush Hour",
   "꼬마돼지 서커스",
   "퍼니 버니",
-  "꼬치의 달인",
-  "치킨 차차",
-  "ThinkFun Rush Hour",
-  "Dobble Kids",
   "딕싯 키즈",
-  "로스트 시티",
-  "도블 동물",
   "원카드",
+  "로스트 시티",
+  "우봉고 미니",
+  "Dobble Kids",
+  "치킨 차차",
+  "티켓 투 라이드: 퍼스트 저니",
+  "러시아워 주니어",
+  "상어 아일랜드",
+  "카르카손",
+  "고피쉬",
+  "스컬킹",
+  "젝스님트",
   "개구리 사탕 먹기",
-  "애들랜드 흔들흔들 피자토핑",
-  "Animal Upon Animal",
+  "패치워크",
+  "Rory's Story Cubes",
   "컬러 코드",
   "고 피시",
-  "고피쉬",
-  "카르카손",
+  "Halli Galli Cups",
+  "티켓 투 라이드: 유령 열차",
+  "도블 동물",
+  "나의 첫 번째 과수원 까마귀",
+  "애들랜드 흔들흔들 피자토핑",
+  "Ubongo Junior",
+  "쏙쏙 키재기 벌레",
+  "타코 캣 고트 치즈 피자",
+  "텀블링 몽키",
+  "할리갈리 딜럭스",
   "라비린스",
   "카탄 주니어",
-  "타코 캣 고트 치즈 피자",
-  "꼬마오리 첫나들이",
-  "젝스님트",
-  "상어 아일랜드",
-  "패치워크",
-  "로리의 스토리큐브",
-  "Ubongo Junior",
-  "우봉고 미니",
-  "티켓 투 라이드: 퍼스트 저니",
-  "티켓 투 라이드: 유령 열차",
-  "쏙쏙 키재기 벌레",
   "텔레스트레이션",
-  "러시아워 주니어",
-  "보난자",
-  "코잉스",
-  "쿼비츠 주니어",
-  "럭키키티",
-  "도블 동물원",
-  "아빠놀이카드",
-  "도토리산",
-  "숨바꼭질 달리기",
-  "스컬킹",
-  "훗 부엉이 훗",
-  "캣츠 런",
-  "할리갈리 딜럭스",
-  "해피 패밀리",
-  "큐비시모",
-  "스파팅톤",
   "자이푸르",
+  "쿼비츠 주니어",
+  "도토리산",
+  "사파리 공원 주니어",
+  "숨바꼭질 달리기",
   "스킵피티",
-  "러브레터",
-  "Halli Galli Cups",
-  "슬리핑 퀸즈",
-  "Rory's Story Cubes",
-  "The Mind",
-  "고피쉬 학습 버전",
-  "푸시푸시",
-  "티켓 투 라이드: 첫 여정",
-  "펭글루",
-  "라벤스부르거 ‘테디 믹스 앤 매치’",
-  "루미큐브 주니어",
+  "훗 부엉이 훗",
+  "Animal Upon Animal",
+  "캣츠 런",
+  "꼬마오리 첫나들이",
+  "도블 동물원",
+  "보난자",
+  "한글여행 기억력 게임",
   "빙글빙글 오리유치원",
   "셈셈 피자가게",
-  "한글여행 기억력 게임",
   "메모리덕",
-  "고고페이스 루빅큐브",
-  "햄버거 타이쿤"
+  "해피 패밀리",
+  "심살라스핀",
+  "Ubongo 3D",
+  "러브레터",
+  "큐비시모",
+  "주니어 라비린스",
+  "도블 포켓몬",
+  "다이소",
+  "펭글루",
+  "슬리핑 퀸즈",
+  "The Mind",
+  "부루마블 클래식",
+  "고피쉬 학습 버전",
+  "푸시푸시",
+  "바퀴벌레 포커",
+  "와글와글캠핑파티",
+  "스머프 사다리 게임",
+  "스플렌더 주니어",
+  "판다콩콩"
  ]
 }
