@@ -33,4 +33,10 @@ for (const f of [...walk("docs"), ...walk("data"), ...walk("src")].filter((f) =>
   const s = readFileSync(at(f), "utf8");
   assert.ok(!/Bearer\s+[\w-]{12}|GENRANK_API_KEY=\S/.test(s) && !s.includes("response_text"), f);
 }
+
+// 첫 화면에 느림·실패 안내와 다시 시도 단추가 화면 요소로 있어야 한다.
+const first = readFileSync(at("docs/index.html"), "utf8");
+assert.match(first, /<p[^>]* data-slow[^>]* hidden>[^<]+<\/p>/, "느림 안내");
+assert.match(first, /<div data-fail role="alert" hidden>[\s\S]*?<button[^>]* data-retry>다시 시도<\/button>/, "실패 안내와 다시 시도");
+
 console.log(`자료 시험 통과 (게임 ${games.length}개)`);

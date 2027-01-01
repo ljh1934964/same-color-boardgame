@@ -4,13 +4,17 @@ import { findGames } from "./check.js";
 
 const $ = (s) => document.querySelector(s);
 const box = $("[data-ask]"), out = $("[data-result]"), say = $("[data-say]"), sample = $("[data-sample]");
+const slowBox = $("[data-slow]"), failBox = $("[data-fail]");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
-// 게임 자료는 첫 화면이 뜬 뒤 따로 받는다. 실패하면 알리고, 다시 누르면 새로 받는다.
-let data;
-async function load() {
+// 게임 자료는 첫 화면이 뜬 뒤 따로 받는다. 늦으면 느림 안내를, 실패하면 실패 안내와 「다시 시도」를 보여 준다.
+let data, retry;
+async function load(again) {
+  failBox.hidden = true;
   if (data) return true;
-  const slow = setTimeout(() => { say.textContent = say.dataset.slow; }, 1200);
+  out.replaceChildren();
+  say.textContent = "";
+  const slow = setTimeout(() => { slowBox.hidden = false; }, 1200);
   try {
     const res = await fetch("known.json", { signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(res.status);
@@ -18,17 +22,17 @@ async function load() {
     return true;
   } catch (e) {
     console.warn("known.json", e);
-    out.replaceChildren();
-    say.textContent = say.dataset.fail;
+    retry = again;
+    failBox.hidden = false;
     return false;
-  } finally { clearTimeout(slow); }
+  } finally { clearTimeout(slow); slowBox.hidden = true; }
 }
 
 async function check(from) {
   const text = box.value.trim();
   out.replaceChildren();
-  if (!text) { say.textContent = "추천 글을 먼저 붙여 넣어 주세요."; store.set("ask", ""); return; }
-  if (!(await load())) return;
+  if (!text) { failBox.hidden = true; say.textContent = "추천 글을 먼저 붙여 넣어 주세요."; store.set("ask", ""); return; }
+  if (!(await load(() => check(from)))) return;
   const { ids, unknown } = findGames(text, data.games, data.others);
   store.set("ask", text.slice(0, 20000));
   const of = (need) => data.games.filter((g) => g.need === need && ids.includes(g.id)), bad = of("yes").length;
@@ -56,12 +60,14 @@ async function check(from) {
 
 $("[data-check]").addEventListener("click", () => check());
 box.addEventListener("paste", () => setTimeout(check));
-sample.addEventListener("change", async () => {
-  if (!sample.value || !(await load())) return;
+async function pick() {
+  if (!sample.value || !(await load(pick))) return;
   const [q, a] = sample.value.split("/").map(Number), { text, answers } = data.questions[q];
   box.value = `${answers[a].ai}, “${text}”\n${answers[a].games.map((id) => data.games.find((g) => g.id === id).names[0]).join(", ")}`;
   check();
-});
+}
+sample.addEventListener("change", pick);
+$("[data-retry]").addEventListener("click", () => { $("[data-check]").focus(); retry(); });
 box.value = store.get("ask") || "";
 if (box.value) check("지난번에 확인한 글입니다. ");
 

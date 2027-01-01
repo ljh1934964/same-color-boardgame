@@ -127,7 +127,9 @@ page("", {
 <p>AI에게 받은 추천 글을 그대로 붙여 넣으세요. 글에서 게임을 찾아 색을 모르면 막히는 게임을 짚어 드립니다. 글은 이 기기 밖으로 나가지 않습니다.</p>
 <textarea data-ask rows="5" aria-label="AI가 추천한 글" placeholder="예: 6살 아이와 하기 좋은 게임은 루미큐브, 할리갈리, 블로커스입니다."></textarea>
 <div class="btns"><button class="btn" type="button" data-check>확인하기</button><label class="sample">받은 글이 없다면 <select data-sample><option value="">이번 주 AI 답 골라 보기</option>${week.questions.map((q, i) => `<optgroup label="${esc(q.text)}">${q.answers.map((a, j) => (a.games.length ? `<option value="${i}/${j}">${esc(a.ai)}의 답</option>` : "")).join("")}</optgroup>`).join("")}</select></label></div>
-<p class="big" data-say role="status" data-slow="게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다." data-fail="게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 「확인하기」를 다시 눌러 주세요. 아래 게임 목록은 그대로 볼 수 있습니다."></p><div data-result></div>
+<p class="big" data-slow role="status" hidden>게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다.</p>
+<div data-fail role="alert" hidden><p class="big">게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래 게임 목록은 그대로 볼 수 있습니다.</p><p class="btns"><button class="btn" type="button" data-retry>다시 시도</button></p></div>
+<p class="big" data-say role="status"></p><div data-result></div>
 <noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript>
 <details data-note><summary>AI에게 처음부터 이렇게 물어보세요</summary><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p></details>
 <p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
