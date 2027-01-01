@@ -95,7 +95,7 @@ for (const b of document.querySelectorAll("[data-copy]"))
     const note = b.closest("[data-note]"), text = note.querySelector("[data-text]"), say = note.querySelector("[role=status]");
     try {
       await navigator.clipboard.writeText(text.innerText.trim());
-      say.textContent = "복사했습니다. 메신저에 붙여 넣으세요.";
+      say.textContent = "복사했습니다. 보낼 곳에 붙여 넣으세요.";
     } catch {
       getSelection().selectAllChildren(text);
       say.textContent = "글을 골라 두었습니다. 길게 누르거나 Ctrl+C로 복사하세요.";

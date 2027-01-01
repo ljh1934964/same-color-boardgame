@@ -58,16 +58,19 @@ async function check(from) {
   if (unknown.length) out.append(el("p", {}, `아직 살펴보지 못한 게임: ${unknown.join(", ")}. `, el("a", { href: "photo/", textContent: "사진을 찍어 직접 확인" }), "해 보세요."));
 }
 
-$("[data-check]").addEventListener("click", () => check());
-box.addEventListener("paste", () => setTimeout(check));
+// 결과와 느림·실패 안내는 칸 아래에 나온다. 화면 밖이면 그 자리까지 내려 준다.
+const show = () => { const a = $(".answer"); if (a.getBoundingClientRect().top > innerHeight * 0.7) a.scrollIntoView({ block: "start" }); };
+const run = (job) => { job().then(show); setTimeout(show, 1300); };
+$("[data-check]").addEventListener("click", () => run(check));
+box.addEventListener("paste", () => setTimeout(() => run(check)));
 async function pick() {
   if (!sample.value || !(await load(pick))) return;
   const [q, a] = sample.value.split("/").map(Number), { text, answers } = data.questions[q];
   box.value = `${answers[a].ai}, “${text}”\n${answers[a].games.map((id) => data.games.find((g) => g.id === id).names[0]).join(", ")}`;
-  check();
+  await check();
 }
-sample.addEventListener("change", pick);
-$("[data-retry]").addEventListener("click", () => { $("[data-check]").focus(); retry(); });
+sample.addEventListener("change", () => run(pick));
+$("[data-retry]").addEventListener("click", () => { $("[data-check]").focus({ preventScroll: true }); run(retry); });
 box.value = store.get("ask") || "";
 if (box.value) check("지난번에 확인한 글입니다. ");
 

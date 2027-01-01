@@ -121,23 +121,23 @@ page("", {
   desc: `색을 구별하기 어려운 아이 눈에 보드게임 말이 어떻게 보이는지 확인하고, 헷갈리는 색에 붙일 표시를 인쇄하세요. AI가 자주 추천하는 게임 ${games.length}개를 살폈습니다.`,
   og: "home", script: "home.js", shapes: games.map((g) => g.shape), cls: "home",
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: NAME, url: SITE, inLanguage: "ko" },
-  main: (base) => `<section class="hero"><div class="say"><h1>아이 눈으로 빨간 조각을 찾아보세요</h1><p class="lead">색을 구별하기 어려운 아이와 할 보드게임을 고르는 부모를 위한 곳입니다. 어떤 색이 섞여 보이는지 확인하고, 말에 붙일 표시를 인쇄해 가세요.</p><p class="btns"><a class="btn" href="#check">AI 추천 글 확인하기</a><a class="btn line" href="#games">게임 이름으로 찾기</a></p></div>
-<div class="look">${photo("blokus", base, true)}${eyePick("hero")}</div></section>
-<section id="check" class="check games"><h2>AI가 추천한 게임, 우리 아이도 할 수 있을까요?</h2>
-<p>AI에게 받은 추천 글을 그대로 붙여 넣으세요. 글에서 게임을 찾아 색을 모르면 막히는 게임을 짚어 드립니다. 글은 이 기기 밖으로 나가지 않습니다.</p>
-<textarea data-ask rows="5" aria-label="AI가 추천한 글" placeholder="예: 6살 아이와 하기 좋은 게임은 루미큐브, 할리갈리, 블로커스입니다."></textarea>
+  main: (base) => `<section id="check" class="hero check games"><div class="say"><h1>이 보드게임, 우리 아이 눈에도 보일까요?</h1>
+<p class="lead">색을 구별하기 어려운 아이와 할 게임을 고르는 부모를 위한 곳입니다. AI가 추천한 글을 붙여 넣어 보세요. 색을 몰라서 막힐 게임을 짚어 드립니다.</p>
+<textarea data-ask rows="4" aria-label="AI가 추천한 글" placeholder="예: 6살 아이와 하기 좋은 게임은 루미큐브, 할리갈리, 블로커스입니다."></textarea>
 <div class="btns"><button class="btn" type="button" data-check>확인하기</button><label class="sample">받은 글이 없다면 <select data-sample><option value="">이번 주 AI 답 골라 보기</option>${week.questions.map((q, i) => `<optgroup label="${esc(q.text)}">${q.answers.map((a, j) => (a.games.length ? `<option value="${i}/${j}">${esc(a.ai)}의 답</option>` : "")).join("")}</optgroup>`).join("")}</select></label></div>
-<p class="big" data-slow role="status" hidden>게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다.</p>
+<p class="note">글은 이 기기 밖으로 나가지 않습니다. 살 게임을 이미 정했다면 <a href="#games">이름으로 찾기</a></p></div>
+<div class="answer"><p class="big" data-slow role="status" hidden>게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다.</p>
 <div data-fail role="alert" hidden><p class="big">게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래 게임 목록은 그대로 볼 수 있습니다.</p><p class="btns"><button class="btn" type="button" data-retry>다시 시도</button></p></div>
 <p class="big" data-say role="status"></p><div data-result></div>
-<noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript>
-<details data-note><summary>AI에게 처음부터 이렇게 물어보세요</summary><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p></details>
-<p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
+<noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript></div>
+<div class="look"><h2>아이 눈으로 빨간 조각을 찾아보세요</h2>${photo("blokus", base, true)}${eyePick("hero")}</div></section>
 ${moved.length ? `<section class="moved" data-moved="${week.week}"><h2>이번 주에 순서가 크게 바뀐 추천</h2>
 <p class="big" data-back role="status" hidden></p>
 <p>AI가 추천하는 순서는 매주 바뀝니다. 추천 상위 40개 안에서 크게 움직인 게임입니다. 사기 전에 아이가 할 수 있는지 먼저 보세요.</p>
 <ul class="asked">${moved.map((g) => `<li><a href="${base}g/${g.id}/">${esc(g.name)}</a><span>${rank(g).prev}번째에서 ${grGame(g, `${rank(g).rank}번째`)}로</span><span>${groupOf(g).v}</span></li>`).join("")}</ul>
 <p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주와 그 앞 주를 견줬습니다.</p></section>` : ""}
+<section class="askai" data-note><h2>AI에게 처음부터 이렇게 물어보세요</h2><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p>
+<p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
 <section class="found"><h2>AI에게 물으면 이 이야기를 해 주지 않습니다</h2>
 <p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
 ${dots}
