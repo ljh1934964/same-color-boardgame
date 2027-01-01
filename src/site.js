@@ -9,7 +9,7 @@ export const store = {
 
 // 눈 종류: deutan, protan 뒤에 6이 붙으면 가벼운 정도
 const eyeInputs = document.querySelectorAll("[data-eye-kind]"), mild = document.querySelectorAll("[data-eye-mild]");
-function setEye(kind, soft) {
+export function setEye(kind, soft) {
   root.dataset.eye = kind + (soft ? "6" : "");
   store.set("eye", root.dataset.eye);
   eyeInputs.forEach((i) => { i.checked = i.value === kind; });

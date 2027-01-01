@@ -77,7 +77,7 @@ function page(path, { title, desc, og, main, script = "site.js", shapes = [], cl
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <link rel="stylesheet" href="${base}style.css"><script>try{document.documentElement.dataset.eye=localStorage.getItem("eye")||"deutan"}catch{}</script><script type="module" src="${base}js/${script}"></script>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head>
 <body class="${cls}"><a class="skip" href="#main">본문으로 가기</a>${shapes.length ? defs(shapes) : ""}
-<header class="top noprint"><a class="logo" href="${base}">${NAME}</a><nav><a href="${base}#games">게임 고르기</a><a href="${base}photo/">사진 확인</a><a href="${base}stickers/">표시 만들기</a><a href="${base}gift/">선물 고르기</a></nav></header>
+<header class="top noprint"><a class="logo" href="${base}">${NAME}</a><nav><a href="${base}#games">게임 목록</a><a href="${base}play/">아이 눈 한 판</a><a href="${base}photo/">사진 확인</a><a href="${base}stickers/">표시 인쇄</a><a href="${base}gift/">선물</a></nav></header>
 <main id="main">${main(base)}</main>
 <footer class="noprint"><p>색을 구별하기 어려운 아이와 보드게임을 하는 부모를 위해 만들었습니다. 눈 상태를 진단하는 도구가 아닙니다. 진단은 안과에서 받으세요.</p><p><a href="${base}about/">계산 방법과 출처</a> <a href="${REPO}">소스 코드</a> 출처: <a href="https://www.genrank.com">GenRank.com</a></p></footer>
 </body></html>
@@ -90,7 +90,7 @@ function page(path, { title, desc, og, main, script = "site.js", shapes = [], cl
 // docs/ 는 이 스크립트가 통째로 다시 만드는 폴더다. og 그림은 따로 만든 것을 옮긴다.
 rmSync(here("./docs/"), { recursive: true, force: true });
 mkdirSync(here("./docs/js/"), { recursive: true });
-for (const f of ["color.js", "verdict.js", "photo.js", "site.js", "shapes.js", "stickers.js", "photo-page.js", "check.js", "home.js", "gift.js"]) cpSync(here(`./src/${f}`), here(`./docs/js/${f}`));
+for (const f of ["color.js", "verdict.js", "photo.js", "site.js", "shapes.js", "stickers.js", "photo-page.js", "check.js", "home.js", "gift.js", "deal.js", "play.js"]) cpSync(here(`./src/${f}`), here(`./docs/js/${f}`));
 cpSync(here("./src/style.css"), here("./docs/style.css"));
 cpSync(here("./photos/"), here("./docs/img/"), { recursive: true });
 if (existsSync(here("./og/"))) cpSync(here("./og/"), here("./docs/og/"), { recursive: true });
@@ -105,8 +105,6 @@ const f = week.found;
 // 추천 상위 40위 안에서 지난주보다 순서가 크게 바뀐 게임. 새 측정 주를 받을 때마다 달라진다.
 const moved = ranked.filter((g) => rank(g)?.rank <= 40 && rank(g).prev && rank(g).prev !== rank(g).rank).sort((a, b) => Math.abs(rank(b).prev - rank(b).rank) - Math.abs(rank(a).prev - rank(a).rank)).slice(0, 5);
 const bar = (base) => `<div class="ownbar noprint" data-bar hidden><p>우리 집 게임 <b data-count>0</b>개</p><p class="btns"><a class="btn" href="${base}stickers/">표시 만들기</a><a class="btn line" href="${base}gift/">선물 목록</a></p></div>`;
-// 첫 화면의 추천 글 확인이 쓰는 자료
-writeFileSync(here("./docs/known.json"), JSON.stringify({ games: ranked.map((g) => ({ id: g.id, need: g.need, names: namesOf(g), stick: g.colors.length > 1 })), groups: GROUPS.map(({ need, h }) => ({ need, h })), others: week.others, questions: week.questions.map(({ text, answers }) => ({ text, answers })) }));
 // AI 답 하나를 조각 하나로. 초록은 고른 눈에 빨강과 같아 보이는 것을 눈마다 따로 쓴다.
 const RED = "#c8312b", GREEN = { deutan: "#009410", protan: "#00602c" };
 for (const e in GREEN) if (difference(hexToRgb(RED), hexToRgb(GREEN[e]), e) > 2) throw new Error("그림의 두 색이 섞여 보이지 않습니다");
@@ -115,6 +113,15 @@ const dots = `<div class="dotbox"><style>.dots i{${vars(GREEN.deutan)}}[data-eye
 <div class="dots" role="img" aria-label="AI 답 ${f.answers}편을 조각으로 그린 그림. ${f.risky}개가 빨강, 나머지가 초록이고 하나에만 검은 테두리가 있습니다.">${[...f.marks].map((m) => `<i${m === "0" ? "" : ` class="${["", "b", "b s", "s"][m]}"`}></i>`).join("")}</div>
 <p class="mine">조각 하나가 AI 답 한 편입니다. 빨간 조각 ${f.risky}개는 색을 모르면 막히는 게임을 권했습니다. 검은 테두리를 두른 ${f.access}개만 색각이상이 있어도 할 수 있는지 짚었습니다.</p>
 <p class="kid">빨간 조각 ${f.risky}개를 다시 찾아보세요. 빨강과 초록이 <span class="full">한 색으로 보입니다. 일부러 그런 짝으로 칠했습니다.</span><span class="faint">비슷해지지만 조금은 구별됩니다. 색각이상이 가벼운 눈으로 골랐기 때문입니다.</span></p></div>`;
+
+// 아이 눈으로 한 판: 모양이 같고 색으로만 갈리며, 어느 눈으로든 두 색이 섞여 보이는 게임
+const playable = ranked.filter((g) => g.need !== "no" && typeof g.shape === "string" && g.colors.length > 1 && ["deutan", "protan"].some((e) => mixed(g, e).length));
+// 첫 화면의 추천 글 확인이 쓰는 자료
+writeFileSync(here("./docs/known.json"), JSON.stringify({ games: ranked.map((g) => ({ id: g.id, need: g.need, names: namesOf(g), stick: g.colors.length > 1, play: playable.includes(g) })), groups: GROUPS.map(({ need, h }) => ({ need, h })), others: week.others, questions: week.questions.map(({ text, answers }) => ({ text, answers })) }));
+const playData = `<script type="application/json" id="play-games">${JSON.stringify(playable.map((g) => ({ id: g.id, name: g.name, colors: colorsOf(g).map(({ name, hex, shape }) => ({ name, hex, shape })) })))}</script>`;
+const playBox = (tag) => `<div class="play" data-play><${tag} data-goal>아이 눈으로 같은 색 4개만 집어 보세요</${tag}><p data-hint>지금 보이는 색은 아이 눈에 보이는 색입니다.</p>
+<div class="board" data-board></div><p class="told" data-told role="status"></p><div class="btns" data-next></div>${eyePick("play")}
+<noscript><p>조각 집기는 자바스크립트가 켜져 있어야 합니다.</p></noscript></div>`;
 
 page("", {
   title: `${NAME}: 색각이상 아이와 할 보드게임 고르기`,
@@ -130,7 +137,7 @@ page("", {
 <div data-fail role="alert" hidden><p class="big">게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래 게임 목록은 그대로 볼 수 있습니다.</p><p class="btns"><button class="btn" type="button" data-retry>다시 시도</button></p></div>
 <p class="big" data-say role="status"></p><div data-result></div>
 <noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript></div>
-<div class="look"><h2>아이 눈으로 빨간 조각을 찾아보세요</h2>${photo("blokus", base, true)}${eyePick("hero")}</div></section>
+${playBox("h2")}</section>${playData}
 ${moved.length ? `<section class="moved" data-moved="${week.week}"><h2>이번 주에 순서가 크게 바뀐 추천</h2>
 <p class="big" data-back role="status" hidden></p>
 <p>AI가 추천하는 순서는 매주 바뀝니다. 추천 상위 40개 안에서 크게 움직인 게임입니다. 사기 전에 아이가 할 수 있는지 먼저 보세요.</p>
@@ -138,12 +145,13 @@ ${moved.length ? `<section class="moved" data-moved="${week.week}"><h2>이번 �
 <p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주와 그 앞 주를 견줬습니다.</p></section>` : ""}
 <section class="askai" data-note><h2>AI에게 처음부터 이렇게 물어보세요</h2><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p>
 <p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
-<section class="found"><h2>AI에게 물으면 이 이야기를 해 주지 않습니다</h2>
-<p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
+<section class="found"><h2>AI는 색을 익히기 좋다고 ${f.learn}번 권했고, 색을 구별하기 어려워도 되는지는 ${f.access}번 짚었습니다</h2>
+<p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.learn}편이 색을 익히거나 구별하는 힘을 기르기 좋다고 권했고, ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
 ${dots}
 <p>${f.from}부터 ${f.to}까지 네 번 측정한 답을 셌습니다. <a href="${base}about/#count">어떻게 셌는지 보기</a></p>
 <h3>AI가 권한, 색을 모르면 막히는 게임</h3><ul class="asked">${f.games.map(({ id, answers }) => { const g = games.find((x) => x.id === id); return `<li><a href="${base}g/${id}/">${esc(g.name)}</a><span>${f.answers}편 가운데 ${answers}편</span>${rank(g) ? `<span>${grGame(g, "GenRank에서 보기")}</span>` : ""}</li>`; }).join("")}</ul>
 <h3>질문별로 AI가 권한 게임 보기</h3><ul class="asked">${week.questions.map((q) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a><span>${grLink(`q/${q.slug}`, "GenRank에서 답 읽기")}</span></li>`).join("")}</ul>${source}</section>
+<section class="duo pic"><div>${photo("blokus", base, true)}</div><div><h2>사진으로도 견줘 보세요</h2><p>가름막을 밀면 왼쪽은 내 눈, 오른쪽은 아이 눈입니다. 블로커스 판에서 빨간 조각을 찾아보세요.</p><p class="btns"><a class="btn line" href="${base}photo/">우리 집 게임 사진으로 확인</a></p></div></section>
 <section id="games" class="games"><h2>어떤 게임을 꺼내려고 하세요?</h2>
 <p>말마다 왼쪽 반은 내 눈, 오른쪽 반은 아이 눈으로 칠했습니다. 두 말의 오른쪽 반이 비슷하면 아이가 헷갈리는 색입니다. 게임은 ${grLink(`c/${week.category}`, `GenRank ${week.week} 측정 주`)}에 AI가 많이 추천한 순서로 놓았습니다.</p>
 <label class="find">게임 이름 <input type="search" data-find placeholder="루미큐브" autocomplete="off"></label>
@@ -168,7 +176,7 @@ for (const g of ranked) {
     desc: `${g.name}: ${gr.v}. ${g.need === "no" ? g.use + " " : mixText}${g.act}`.slice(0, 155), og: `g-${g.id}`, shapes: [g.shape, ...swap.map((x) => x.shape)], cls: "game",
     main: (base) => `<section class="ghead"><div><h1>${esc(g.name)}</h1><p class="ver">${gr.v}</p><p class="use">${esc(g.use)}</p></div>
 <div class="bigpcs">${cs.length ? cs.map((c) => `<figure>${piece(g, c)}<figcaption>${c.name}</figcaption></figure>`).join("") : blank(g)}</div></section>
-<section class="act"><h2>이렇게 해 보세요</h2><p class="big">${esc(g.act)}</p><p class="btns">${g.need !== "no" && cs.length ? `<a class="btn" href="${base}stickers/?g=${g.id}">붙일 표시 만들기</a>` : ""}<a class="btn line" href="${base}photo/">우리 집 게임 사진으로 확인</a></p></section>
+<section class="act"><h2>이렇게 해 보세요</h2><p class="big">${esc(g.act)}</p><p class="btns">${g.need !== "no" && cs.length ? `<a class="btn" href="${base}stickers/?g=${g.id}">붙일 표시 만들기</a>` : ""}${playable.includes(g) ? `<a class="btn line" href="${base}play/#${g.id}">아이 눈으로 한 판</a>` : ""}<a class="btn line" href="${base}photo/">우리 집 게임 사진으로 확인</a></p></section>
 <section class="mix"><h2>섞여 보이는 색</h2>${cs.length > 1 ? `${eyePick("g")}<div class="${g.photo ? "duo" : ""}">${g.photo ? photo(g.photo, base) : ""}<div>${Object.keys(EYES).map(block).join("")}
 <p class="note">${g.lit ? "위 사진에서 잰 색을 흰 탁자에 맞춰 밝힌 뒤 계산했습니다. 우리 집 조명에서는 다를 수 있습니다." : all ? "위 사진에서 잰 색으로 계산했습니다. 조명과 인쇄에 따라 우리 집 게임과 다를 수 있습니다." : measured ? "사진에서 보이는 색은 재서 쓰고, 나머지는 색 이름에 맞춘 대표색을 썼습니다." : "실물을 잰 색이 아니라 색 이름에 맞춘 대표색으로 계산했습니다. 정확히 알려면 우리 집 게임을 사진으로 찍어 확인하세요."}</p></div></div>` : `<p>${g.need === "no" ? "승부에 색이 쓰이지 않아 견줄 색이 없습니다." : "말의 색 이름을 자료에서 확인하지 못했습니다. 우리 집 게임을 사진으로 찍어 확인해 보세요."}</p>`}</section>
 <section class="cue2"><h2>색 말고 무엇으로 구별하나요?</h2><p>${esc(g.cue)}</p><p class="note">${g.guess ? "규칙과 구성품 설명을 읽고 이 사이트가 판단했습니다. 실물로 시험한 결과는 아닙니다." : "접근성 리뷰나 규칙 자료가 직접 뒷받침하는 내용입니다."} 판마다 구성이 다를 수 있으니 상자를 열어 확인하세요. 참고한 자료: ${g.src.map(([t, u]) => `<a href="${u}">${t}</a>`).join(", ")}</p></section>
@@ -223,6 +231,16 @@ page("stickers/", {
 });
 
 const GIFT = { no: ["선물하기 좋은 게임", "모양이나 숫자로 갈려서 색을 몰라도 됩니다."], part: ["한 군데만 도와주면 되는 게임", "색에 기대는 곳이 하나입니다. 게임을 누르면 어떻게 돕는지 나옵니다."], yes: ["사기 전에 부모에게 물어볼 게임", "색을 모르면 막힙니다. 색각 배려판인지, 표시를 붙여 쓸 수 있는지 먼저 물어보세요."] };
+page("play/", {
+  title: `아이 눈으로 한 판: 색각이상 체험 | ${NAME}`,
+  desc: "색을 구별하기 어려운 아이 눈에 보이는 색만으로 보드게임 조각을 집어 보세요. 표시를 붙이고 다시 집으면 무엇이 달라지는지 바로 압니다.",
+  og: "home", script: "play.js", shapes: playable.map((g) => g.shape), cls: "playing",
+  main: (base) => `<section><h1>아이 눈으로 한 판</h1><p class="lead">아이 눈에 보이는 색만으로 조각을 집어 보세요. 끝나면 진짜 색을 보여 드리고, 표시를 붙여 한 번 더 합니다. 같이 놀 가족에게 보내기 좋습니다.</p></section>
+<section>${playBox("h2")}</section>${playData}
+<section class="choose"><h2>다른 게임으로 해 보기</h2><p>AI가 많이 추천한 순서입니다. 첫 화면의 한 판은 일요일마다 다음 게임으로 바뀝니다.</p><div class="btns">${playable.map((g) => `<button class="btn line" type="button" data-choose="${g.id}" aria-pressed="false">${esc(g.name)}</button>`).join("")}</div>
+<p class="note">색은 <a href="${base}about/">계산으로 흉내 낸 것</a>이고, 조각 모양은 직접 그린 그림입니다. 실제 게임에는 무늬나 글자가 더 있을 수 있습니다.</p>${source}</section>`,
+});
+
 page("gift/", {
   title: `색각이상 아이에게 보드게임 선물하기 | ${NAME}`,
   desc: "색을 구별하기 어려운 조카나 친구 아이에게 보드게임을 선물하려는 분을 위한 목록입니다. 색을 몰라도 할 수 있는 게임과 사기 전에 물어볼 게임을 나눴습니다.",
@@ -240,7 +258,7 @@ page("about/", {
 <h2>왜 만들었나요?</h2><p>질병관리청은 우리나라 사람 가운데 <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469">남자 5.9%, 여자 0.4%</a>가 색각이상이라고 안내합니다. 이 수치는 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3053695/">1989년 발표된 조사</a>에서 나왔습니다. 학교 건강검진의 법정 항목에서는 <a href="https://www.law.go.kr/법령/학교건강검사규칙/(20190917,00188,20190917)">초등학교 4학년과 중학교 1학년 때 하던 색각이상 검사</a>가 2020년부터 빠졌습니다. <a href="https://www.law.go.kr/법령/학교건강검사규칙/(20250310,00354,20250310)">지금 규칙</a>의 눈 항목은 시력과 안질환입니다. 아이가 색을 헷갈린다는 사실을 놀이 중에 처음 아는 집도 있을 것입니다.</p>
 <h2 id="eye">아이 눈은 어떻게 흉내 냈나요?</h2><p>Machado, Oliveira, Fernandes가 2009년에 발표한 <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html">색각이상 변환 행렬</a>을 씁니다. 기본은 한 종류의 원뿔세포가 아예 일하지 않는 가장 심한 경우이고, 「가벼운 정도로 보기」는 0.6 단계입니다. 실제 아이가 보는 색은 사람마다 다르고 이 화면과 똑같지 않습니다. 파랑 쪽이 약한 드문 경우는 이 계산식이 잘 맞지 않아 넣지 않았습니다.</p>
 <h2>섞여 보인다는 기준은요?</h2><p>변환한 두 색의 차이를 CIEDE2000으로 재서 ${HARD}보다 작으면 “거의 같은 색으로 보입니다”, ${CLOSE}보다 작으면 “헷갈릴 수 있습니다”라고 적습니다. 공인된 기준이 없어 이 사이트가 정한 값입니다. 사진에서 잰 색이라고 적지 않은 게임은 색 이름에 맞춘 대표색을 썼습니다.</p>
-<h2 id="count">AI 답변은 어떻게 셌나요?</h2><p>GenRank가 「${grLink(`c/${week.category}`, "보드게임 및 퍼즐")}」 분야에서 물은 질문 ${week.questions.length}개에 AI가 쓴 답을 ${f.from}부터 ${f.to}까지 측정한 네 주치 ${f.answers}편 모았습니다. ${f.color}편에 “색”이라는 글자가 있었습니다. 이 사이트가 “색을 모르면 막히는 게임”으로 나눈 ${games.filter((g) => g.need === "yes").length}개 가운데 하나라도 권한 답이 ${f.risky}편입니다. 색각, 색약, 색을 구별하기 어렵다는 말이 있는 답은 ${f.access}편이었고, 색 구별을 익히기 좋다고만 적은 답은 넣지 않았습니다. 같은 질문을 주마다 다시 물은 답도 각각 한 편으로 셌습니다.</p>
+<h2 id="count">AI 답변은 어떻게 셌나요?</h2><p>GenRank가 「${grLink(`c/${week.category}`, "보드게임 및 퍼즐")}」 분야에서 물은 질문 ${week.questions.length}개에 AI가 쓴 답을 ${f.from}부터 ${f.to}까지 측정한 네 주치 ${f.answers}편 모았습니다. ${f.color}편에 “색”이라는 글자가 있었습니다. 이 사이트가 “색을 모르면 막히는 게임”으로 나눈 ${games.filter((g) => g.need === "yes").length}개 가운데 하나라도 권한 답이 ${f.risky}편입니다. 색각, 색약, 색을 구별하기 어렵다는 말이 있는 답은 ${f.access}편이었고, 색 구별을 익히기 좋다고만 적은 답은 여기에 넣지 않고 따로 셌습니다. 색 익히기나 색 구별을 장점으로 든 답은 ${f.learn}편이고, AI가 되묻는 문장에만 나온 것은 뺐습니다. ${f.learn}편은 하나씩 읽어 확인했습니다. 같은 질문을 주마다 다시 물은 답도 각각 한 편으로 셌습니다.</p>
 <h2>추천 글에서 게임은 어떻게 찾나요?</h2><p>글에 나온 게임 이름을 한글과 영어 표기로 견줍니다. 「할리갈리 주니어」처럼 다른 판은 색 구성이 다를 수 있어 살펴보지 못한 게임으로 적습니다. 이름이 잘못 적혀 있거나 흔하지 않은 표기면 놓칠 수 있으니, 결과에 없는 게임은 목록에서 직접 찾아보세요.</p>
 <h2>아직 살펴보지 못한 게임</h2><p>${week.week} 측정 주의 추천 상위 40개 가운데 색 구성을 확인하지 못했거나 같은 게임의 다른 판이라 뺀 항목입니다. ${week.unchecked.map((u) => `<a href="${GR}/e/${encodeURIComponent(u.slug)}">${esc(u.name)}</a>`).join(", ")}</p>
 <h2>사진</h2><ul>${Object.values(PHOTOS).map((p) => `<li><a href="${p.url}">${p.title}</a>, ${p.by}, <a href="${LICENSE(p.lic)}">${p.lic}</a></li>`).join("")}</ul><p>위키미디어 공용에서 960픽셀 크기로 받아 색 공간만 sRGB로 바꿨습니다. 아이 눈 사진은 원본과 같은 조건으로 쓸 수 있습니다.</p>

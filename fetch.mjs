@@ -56,12 +56,16 @@ for (const q of list) {
 
 // 「색각이상이 있어도 할 수 있는가」를 짚은 답만 센다. 색 이름 익히기를 권한 답은 넣지 않는다.
 const ACCESS = /색각|색약|색맹|색을? ?(?:잘 )?(?:구별|구분)하기 (?:어려|힘)|색(?:이|을) (?:안|못) /;
+// 색 익히기나 색 구별을 장점으로 든 답. 되묻는 문장과 색각이상을 짚은 줄은 뺀다.
+const LEARN = /색(?:깔|상)?(?:[ ,·]|과|와|이나|을|의|이)*(?:[가-힣]{1,4}[ ,·]*){0,2}?(?:인지|익히|익힐|배우|배울|학습|감각|구별|구분)/;
+const learns = (a) => LEARN.test(a.text.split("\n").filter((l) => !/있나요|색각|색약|색맹|기호로/.test(l)).join("\n"));
 const need = new Set(games.filter((g) => g.need === "yes").map((g) => g.id));
 const risky = all.filter((a) => a.games.some((id) => need.has(id)));
 const found = {
   from: sunday(latest, WEEKS - 1), to: latest, answers: all.length,
   color: all.filter((a) => a.text.includes("색")).length,
   access: all.filter((a) => ACCESS.test(a.text)).length,
+  learn: all.filter(learns).length,
   risky: risky.length,
   riskyAccess: risky.filter((a) => ACCESS.test(a.text)).length,
 };

@@ -1,6 +1,7 @@
 // 첫 화면: 붙여 넣은 AI 추천 글에서 게임을 찾아 나눠 보여 준다.
 import { store } from "./site.js";
 import { findGames } from "./check.js";
+import "./play.js";
 
 const $ = (s) => document.querySelector(s);
 const box = $("[data-ask]"), out = $("[data-result]"), say = $("[data-say]"), sample = $("[data-sample]");
@@ -55,6 +56,8 @@ async function check(from) {
   }
   const stick = data.games.filter((g) => ids.includes(g.id) && g.need !== "no" && g.stick).map((g) => g.id);
   if (stick.length) out.append(el("a", { className: "btn", href: `stickers/?g=${stick}`, textContent: "이 게임들에 붙일 표시 만들기" }));
+  const play = data.games.find((g) => ids.includes(g.id) && g.play);
+  if (play) out.append(" ", el("a", { className: "btn line", href: `play/#${play.id}`, textContent: `${play.names[0]}, 아이 눈으로 한 판 해 보기` }));
   if (unknown.length) out.append(el("p", {}, `아직 살펴보지 못한 게임: ${unknown.join(", ")}. `, el("a", { href: "photo/", textContent: "사진을 찍어 직접 확인" }), "해 보세요."));
 }
 
