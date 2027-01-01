@@ -21,9 +21,9 @@ const PHOTOS = {
 };
 const LICENSE = (l) => `https://creativecommons.org/licenses/${l.slice(3, 8).toLowerCase()}/${l.slice(-3)}`;
 const GROUPS = [
-  { need: "yes", id: "blocked", h: "색을 모르면 막히는 게임", p: "표시를 붙이거나, 색각 배려판을 고르거나, 다른 게임을 꺼내세요.", v: "색을 모르면 막히는 게임입니다" },
-  { need: "part", id: "part", h: "한 군데만 도와주면 되는 게임", p: "색에 기대는 곳이 하나입니다. 거기만 챙기면 끝까지 같이 할 수 있습니다.", v: "한 군데만 도와주면 됩니다" },
-  { need: "no", id: "fine", h: "그대로 꺼내도 되는 게임", p: "모양이나 숫자로 갈려서 색을 몰라도 됩니다.", v: "그대로 꺼내도 됩니다" },
+  { need: "yes", id: "blocked", s: "막힘", h: "색을 모르면 막히는 게임", p: "표시를 붙이거나, 색각 배려판을 고르거나, 다른 게임을 꺼내세요.", v: "색을 모르면 막히는 게임입니다" },
+  { need: "part", id: "part", s: "한 군데 도움", h: "한 군데만 도와주면 되는 게임", p: "색에 기대는 곳이 하나입니다. 거기만 챙기면 끝까지 같이 할 수 있습니다.", v: "한 군데만 도와주면 됩니다" },
+  { need: "no", id: "fine", s: "그대로", h: "그대로 꺼내도 되는 게임", p: "모양이나 숫자로 갈려서 색을 몰라도 됩니다.", v: "그대로 꺼내도 됩니다" },
 ];
 const groupOf = (g) => GROUPS.find((x) => x.need === g.need);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -65,6 +65,7 @@ const photo = (key, base, first) => {
 const grLink = (path, text) => `<a href="${GR}/${path}">${text}</a>`;
 const source = `<p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주. AI가 답에서 추천한 순서이며 게임의 품질이나 판매 순위가 아닙니다. <strong data-week="${week.week}" hidden></strong></p>`;
 
+const NAV = [["#games", "게임 목록"], ["play/", "아이 눈 한 판"], ["photo/", "사진 확인"], ["stickers/", "표시 인쇄"], ["gift/", "선물"]];
 const paths = [];
 function page(path, { title, desc, og, main, script = "site.js", shapes = [], cls = "", ld }) {
   const depth = path.split("/").length - 1, base = "../".repeat(depth) || "./", url = SITE + path;
@@ -77,7 +78,7 @@ function page(path, { title, desc, og, main, script = "site.js", shapes = [], cl
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <link rel="stylesheet" href="${base}style.css"><script>try{document.documentElement.dataset.eye=localStorage.getItem("eye")||"deutan"}catch{}</script><script type="module" src="${base}js/${script}"></script>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head>
 <body class="${cls}"><a class="skip" href="#main">본문으로 가기</a>${shapes.length ? defs(shapes) : ""}
-<header class="top noprint"><a class="logo" href="${base}">${NAME}</a><nav><a href="${base}#games">게임 목록</a><a href="${base}play/">아이 눈 한 판</a><a href="${base}photo/">사진 확인</a><a href="${base}stickers/">표시 인쇄</a><a href="${base}gift/">선물</a></nav></header>
+<header class="top noprint"><a class="logo" href="${base}">${NAME}</a><nav>${NAV.map(([to, text]) => `<a href="${base}${to}"${to === path ? ' aria-current="page"' : ""}>${text}</a>`).join("")}</nav></header>
 <main id="main">${main(base)}</main>
 <footer class="noprint"><p>색을 구별하기 어려운 아이와 보드게임을 하는 부모를 위해 만들었습니다. 눈 상태를 진단하는 도구가 아닙니다. 진단은 안과에서 받으세요.</p><p><a href="${base}about/">계산 방법과 출처</a> <a href="${REPO}">소스 코드</a> 출처: <a href="https://www.genrank.com">GenRank.com</a></p></footer>
 </body></html>
@@ -149,12 +150,13 @@ ${moved.length ? `<section class="moved" data-moved="${week.week}"><h2>이번 �
 <p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.learn}편이 색을 익히거나 구별하는 힘을 기르기 좋다고 권했고, ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
 ${dots}
 <p>${f.from}부터 ${f.to}까지 네 번 측정한 답을 셌습니다. <a href="${base}about/#count">어떻게 셌는지 보기</a></p>
-<h3>AI가 권한, 색을 모르면 막히는 게임</h3><ul class="asked">${f.games.map(({ id, answers }) => { const g = games.find((x) => x.id === id); return `<li><a href="${base}g/${id}/">${esc(g.name)}</a><span>${f.answers}편 가운데 ${answers}편</span>${rank(g) ? `<span>${grGame(g, "GenRank에서 보기")}</span>` : ""}</li>`; }).join("")}</ul>
+<h3>AI가 권한, 색을 모르면 막히는 게임</h3><p>답 ${f.answers}편 가운데 몇 편이 권했는지 적었습니다.</p><ul class="asked tally">${f.games.map(({ id, answers }) => { const g = games.find((x) => x.id === id); return `<li><a href="${base}g/${id}/">${esc(g.name)}</a><span>${answers}편</span>${rank(g) ? `<span>${grGame(g, "GenRank에서 보기")}</span>` : ""}</li>`; }).join("")}</ul>
 <h3>질문별로 AI가 권한 게임 보기</h3><ul class="asked">${week.questions.map((q) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a><span>${grLink(`q/${q.slug}`, "GenRank에서 답 읽기")}</span></li>`).join("")}</ul>${source}</section>
 <section class="duo pic"><div>${photo("blokus", base, true)}</div><div><h2>사진으로도 견줘 보세요</h2><p>가름막을 밀면 왼쪽은 내 눈, 오른쪽은 아이 눈입니다. 블로커스 판에서 빨간 조각을 찾아보세요.</p><p class="btns"><a class="btn line" href="${base}photo/">우리 집 게임 사진으로 확인</a></p></div></section>
 <section id="games" class="games"><h2>어떤 게임을 꺼내려고 하세요?</h2>
 <p>말마다 왼쪽 반은 내 눈, 오른쪽 반은 아이 눈으로 칠했습니다. 두 말의 오른쪽 반이 비슷하면 아이가 헷갈리는 색입니다. 게임은 ${grLink(`c/${week.category}`, `GenRank ${week.week} 측정 주`)}에 AI가 많이 추천한 순서로 놓았습니다.</p>
 <label class="find">게임 이름 <input type="search" data-find placeholder="루미큐브" autocomplete="off"></label>
+<p class="btns jump" data-jump>${GROUPS.map((gr) => `<a class="btn line" href="#${gr.id}">${gr.s} ${ranked.filter((g) => g.need === gr.need).length}개</a>`).join("")}</p>
 <p data-none hidden>아직 살펴보지 못한 게임입니다. <a href="${base}photo/">게임 사진을 찍어 직접 확인</a>해 보세요.</p>
 ${GROUPS.map((gr) => { const l = ranked.filter((g) => g.need === gr.need); return `<section data-group id="${gr.id}"><h3>${gr.h} <span>${l.length}개</span></h3><p>${gr.p}</p><ul class="list">${l.map((g) => row(g, base)).join("")}</ul></section>`; }).join("")}
 </section>
@@ -234,7 +236,7 @@ const GIFT = { no: ["선물하기 좋은 게임", "모양이나 숫자로 갈려
 page("play/", {
   title: `아이 눈으로 한 판: 색각이상 체험 | ${NAME}`,
   desc: "색을 구별하기 어려운 아이 눈에 보이는 색만으로 보드게임 조각을 집어 보세요. 표시를 붙이고 다시 집으면 무엇이 달라지는지 바로 압니다.",
-  og: "home", script: "play.js", shapes: playable.map((g) => g.shape), cls: "playing",
+  og: "play", script: "play.js", shapes: playable.map((g) => g.shape), cls: "playing",
   main: (base) => `<section><h1>아이 눈으로 한 판</h1><p class="lead">아이 눈에 보이는 색만으로 조각을 집어 보세요. 끝나면 진짜 색을 보여 드리고, 표시를 붙여 한 번 더 합니다. 같이 놀 가족에게 보내기 좋습니다.</p></section>
 <section>${playBox("h2")}</section>${playData}
 <section class="choose"><h2>다른 게임으로 해 보기</h2><p>AI가 많이 추천한 순서입니다. 첫 화면의 한 판은 일요일마다 다음 게임으로 바뀝니다.</p><div class="btns">${playable.map((g) => `<button class="btn line" type="button" data-choose="${g.id}" aria-pressed="false">${esc(g.name)}</button>`).join("")}</div>
@@ -267,9 +269,11 @@ page("about/", {
 
 // 공유용 그림의 바탕 화면. tools/og.py 가 찍어 og/*.png 로 남긴다.
 mkdirSync(here("./cache/og/"), { recursive: true });
-const ogPage = (name, h, sub, g) => writeFileSync(here(`./cache/og/${name}.html`), `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap"><link rel="stylesheet" href="../../src/style.css"><style>body{width:1200px;height:630px;overflow:hidden;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;}h1{font-size:${h.length > 14 ? 74 : 112}px}p{font-size:34px;line-height:1.45;font-weight:600;max-width:none;margin-top:22px}.pcs{gap:20px}.pcs .pc{width:150px;height:150px}.logo{font-size:36px}</style><body>${g ? defs([g.shape]) : ""}<div><h1>${esc(h)}</h1><p>${esc(sub)}</p></div>${g?.colors.length ? `<div class="pcs">${colorsOf(g).map((c) => piece(g, c)).join("")}</div>` : ""}<div class="logo">${NAME}</div>`);
+const ogPage = (name, h, sub, g, pieces = colorsOf(g).map((c) => piece(g, c))) => writeFileSync(here(`./cache/og/${name}.html`), `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap"><link rel="stylesheet" href="../../src/style.css"><style>body{width:1200px;height:630px;overflow:hidden;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;}h1{font-size:${h.length > 14 ? 74 : 112}px}p{font-size:34px;line-height:1.45;font-weight:600;max-width:none;margin-top:22px}.pcs{gap:20px}.pcs .pc{width:150px;height:150px}.logo{font-size:36px}</style><body>${g ? defs([g.shape]) : ""}<div><h1>${esc(h)}</h1><p>${esc(sub)}</p></div>${pieces.length ? `<div class="pcs">${pieces.join("")}</div>` : ""}<div class="logo">${NAME}</div>`);
 const blokus = games.find((g) => g.id === "blokus");
 ogPage("home", "아이 눈으로 빨간 조각을 찾아보세요", "색을 구별하기 어려운 아이와 할 보드게임 고르기", blokus);
+const uno = games.find((g) => g.id === "uno"), kidUno = colorsOf(uno).map((c) => piece(uno, { ...c, hex: rgbToHex(simulate(hexToRgb(c.hex), "deutan").map(Math.round)) }, "me"));
+ogPage("play", "빨간 카드를 찾을 수 있나요?", "색을 구별하기 어려운 아이 눈으로 하는 보드게임 한 판", uno, [2, 0, 3, 1, 0, 2].map((i) => kidUno[i]));
 ogPage("photo", "우리 집 게임을 찍어 확인하세요", "사진에서 말을 누르면 섞여 보이는 색을 알려 드립니다", blokus);
 ogPage("gift", "이 아이에게 줄 보드게임", "색을 구별하기 어려운 아이에게 선물하기 좋은 게임", games.find((g) => g.id === "halli-galli"));
 ogPage("stickers", "말에 붙일 표시 만들기", "색마다 다른 모양을 A4에 인쇄", blokus);

@@ -87,6 +87,7 @@ if (find) {
     for (const r of rows) n += !(r.hidden = !flat(r.dataset.name).includes(q));
     for (const g of document.querySelectorAll("[data-group]")) g.hidden = !g.querySelector("[data-name]:not([hidden])");
     none.hidden = n > 0;
+    document.querySelector("[data-jump]")?.toggleAttribute("hidden", !!q);
   });
 }
 
