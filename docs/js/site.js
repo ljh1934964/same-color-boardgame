@@ -87,9 +87,19 @@ if (find) {
     for (const r of rows) n += !(r.hidden = !flat(r.dataset.name).includes(q));
     for (const g of document.querySelectorAll("[data-group]")) g.hidden = !g.querySelector("[data-name]:not([hidden])");
     none.hidden = n > 0;
+    find.closest(".games").classList.toggle("finding", !!q);
     document.querySelector("[data-jump]")?.toggleAttribute("hidden", !!q);
   });
 }
+
+// 묶음마다 앞의 4개만 보여 주고, 누르면 나머지를 편다.
+for (const b of document.querySelectorAll("[data-all]"))
+  b.addEventListener("click", () => {
+    const list = b.previousElementSibling;
+    list.classList.remove("short");
+    b.remove();
+    list.children[4].querySelector("a").focus();
+  });
 
 for (const b of document.querySelectorAll("[data-copy]"))
   b.addEventListener("click", async () => {

@@ -5,13 +5,13 @@ import "./play.js";
 
 const $ = (s) => document.querySelector(s);
 const box = $("[data-ask]"), out = $("[data-result]"), say = $("[data-say]"), sample = $("[data-sample]");
-const slowBox = $("[data-slow]"), failBox = $("[data-fail]");
+const slowBox = $("[data-slow]"), failBox = $("[data-fail]"), emptyBox = $("[data-empty]");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 // 게임 자료는 첫 화면이 뜬 뒤 따로 받는다. 늦으면 느림 안내를, 실패하면 실패 안내와 「다시 시도」를 보여 준다.
 let data, retry;
 async function load(again) {
-  failBox.hidden = true;
+  failBox.hidden = emptyBox.hidden = true;
   if (data) return true;
   out.replaceChildren();
   say.textContent = "";
@@ -32,7 +32,7 @@ async function load(again) {
 async function check(from) {
   const text = box.value.trim();
   out.replaceChildren();
-  if (!text) { failBox.hidden = true; say.textContent = "추천 글을 먼저 붙여 넣어 주세요."; store.set("ask", ""); return; }
+  if (!text) { failBox.hidden = emptyBox.hidden = true; say.textContent = "추천 글을 먼저 붙여 넣어 주세요."; store.set("ask", ""); return; }
   if (!(await load(() => check(from)))) return;
   const { ids, unknown } = findGames(text, data.games, data.others);
   store.set("ask", text.slice(0, 20000));
@@ -40,7 +40,8 @@ async function check(from) {
   say.textContent = (from || "") + (ids.length
     ? `살펴본 게임 ${ids.length}개를 찾았습니다. ${bad ? `${bad}개는 색을 모르면 막힙니다.` : "색을 모르면 막히는 게임은 없습니다."}`
     : unknown.length ? "글에 나온 게임은 아직 살펴보지 못했습니다."
-    : "게임 이름을 찾지 못했습니다. 이름이 나오는 부분까지 붙여 넣거나, 아래 목록에서 찾아보세요.");
+    : "이 글에서 게임 이름을 찾지 못했습니다.");
+  emptyBox.hidden = ids.length + unknown.length > 0;
   for (const { need, h } of data.groups) {
     const games = of(need);
     if (!games.length) continue;

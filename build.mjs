@@ -124,12 +124,17 @@ const playBox = (tag) => `<div class="play" data-play><${tag} data-goal>아이 �
 <div class="board" data-board></div><p class="told" data-told role="status"></p><div class="btns" data-next></div>${eyePick("play")}
 <noscript><p>조각 집기는 자바스크립트가 켜져 있어야 합니다.</p></noscript></div>`;
 
+// 휴대폰 첫 화면에서 무엇을 보는 곳인지 그림으로 먼저 알린다. 블로커스에서 가장 헷갈리는 두 색이다.
+const peekGame = games.find((g) => g.id === "blokus"), peekPair = pairs(peekGame, "deutan")[0];
+const peek = `<p class="peek">${[["내 눈", "me"], ["아이 눈", "kid"]].map(([t, side]) => `<span>${t} ${piece(peekGame, peekPair.a, side)}${piece(peekGame, peekPair.b, side)}</span>`).join("")}</p>`;
+
 page("", {
   title: `${NAME}: 색각이상 아이와 할 보드게임 고르기`,
   desc: `색을 구별하기 어려운 아이 눈에 보드게임 말이 어떻게 보이는지 확인하고, 헷갈리는 색에 붙일 표시를 인쇄하세요. AI가 자주 추천하는 게임 ${games.length}개를 살폈습니다.`,
   og: "home", script: "home.js", shapes: games.map((g) => g.shape), cls: "home",
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: NAME, url: SITE, inLanguage: "ko" },
   main: (base) => `<section id="check" class="hero check games"><div class="say"><h1>이 보드게임, 우리 아이 눈에도 보일까요?</h1>
+${peek}
 <p class="lead">색을 구별하기 어려운 아이와 할 게임을 고르는 부모를 위한 곳입니다. AI가 추천한 글을 붙여 넣어 보세요. 색을 몰라서 막힐 게임을 짚어 드립니다.</p>
 <textarea data-ask rows="4" aria-label="AI가 추천한 글" placeholder="예: 6살 아이와 하기 좋은 게임은 루미큐브, 할리갈리, 블로커스입니다."></textarea>
 <div class="btns"><button class="btn" type="button" data-check>확인하기</button><label class="sample">받은 글이 없다면 <select data-sample><option value="">이번 주 AI 답 골라 보기</option>${week.questions.map((q, i) => `<optgroup label="${esc(q.text)}">${q.answers.map((a, j) => (a.games.length ? `<option value="${i}/${j}">${esc(a.ai)}의 답</option>` : "")).join("")}</optgroup>`).join("")}</select></label></div>
@@ -137,15 +142,21 @@ page("", {
 <div class="answer"><p class="big" data-slow role="status" hidden>게임 자료를 불러오는 중입니다. 조금 걸리고 있습니다.</p>
 <div data-fail role="alert" hidden><p class="big">게임 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래 게임 목록은 그대로 볼 수 있습니다.</p><p class="btns"><button class="btn" type="button" data-retry>다시 시도</button></p></div>
 <p class="big" data-say role="status"></p><div data-result></div>
+<div data-empty hidden><p>이름이 나오는 부분까지 다시 붙여 넣거나, 이렇게 찾아보세요.</p><p class="btns"><a class="btn" href="#games">게임 이름으로 찾기</a><a class="btn line" href="${base}photo/">사진 찍어 확인하기</a></p></div>
 <noscript><p>글 확인은 자바스크립트가 켜져 있어야 합니다. 아래 목록에서 게임을 찾아보세요.</p></noscript></div>
 ${playBox("h2")}</section>${playData}
+<section id="games" class="games"><h2>어떤 게임을 꺼내려고 하세요?</h2>
+<p>말마다 왼쪽 반은 내 눈, 오른쪽 반은 아이 눈으로 칠했습니다. 두 말의 오른쪽 반이 비슷하면 아이가 헷갈리는 색입니다. 게임은 ${grLink(`c/${week.category}`, `GenRank ${week.week} 측정 주`)}에 AI가 많이 추천한 순서로 놓았습니다.</p>
+<label class="find">게임 이름 <input type="search" data-find placeholder="루미큐브" autocomplete="off"></label>
+<p class="btns jump" data-jump>${GROUPS.map((gr) => `<a class="btn line" href="#${gr.id}">${gr.s} ${ranked.filter((g) => g.need === gr.need).length}개</a>`).join("")}</p>
+<p data-none hidden>아직 살펴보지 못한 게임입니다. <a href="${base}photo/">게임 사진을 찍어 직접 확인</a>해 보세요.</p>
+${GROUPS.map((gr) => { const l = ranked.filter((g) => g.need === gr.need); return `<section data-group id="${gr.id}"><h3>${gr.h} <span>${l.length}개</span></h3><p>${gr.p}</p><ul class="list short">${l.map((g) => row(g, base)).join("")}</ul><button class="btn line more" type="button" data-all>나머지 ${l.length - 4}개 더 보기</button></section>`; }).join("")}
+<noscript><style>.short>li{display:grid!important}.more{display:none}</style></noscript></section>
 ${moved.length ? `<section class="moved" data-moved="${week.week}"><h2>이번 주에 순서가 크게 바뀐 추천</h2>
 <p class="big" data-back role="status" hidden></p>
 <p>AI가 추천하는 순서는 매주 바뀝니다. 추천 상위 40개 안에서 크게 움직인 게임입니다. 사기 전에 아이가 할 수 있는지 먼저 보세요.</p>
 <ul class="asked">${moved.map((g) => `<li><a href="${base}g/${g.id}/">${esc(g.name)}</a><span>${rank(g).prev}번째에서 ${grGame(g, `${rank(g).rank}번째`)}로</span><span>${groupOf(g).v}</span></li>`).join("")}</ul>
 <p class="source">출처: ${grLink(`c/${week.category}`, "GenRank.com")} ${week.week} 측정 주와 그 앞 주를 견줬습니다.</p></section>` : ""}
-<section class="askai" data-note><h2>AI에게 처음부터 이렇게 물어보세요</h2><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p>
-<p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
 <section class="found"><h2>AI는 색을 익히기 좋다고 ${f.learn}번 권했고, 색을 구별하기 어려워도 되는지는 ${f.access}번 짚었습니다</h2>
 <p class="big">보드게임을 추천해 달라는 질문에 AI가 쓴 답 ${f.answers}편을 읽었습니다. ${f.learn}편이 색을 익히거나 구별하는 힘을 기르기 좋다고 권했고, ${f.risky}편이 색을 모르면 막히는 게임을 권했고, 색각이상이 있어도 할 수 있는지 짚은 답은 ${f.access}편이었습니다.</p>
 ${dots}
@@ -153,13 +164,8 @@ ${dots}
 <h3>AI가 권한, 색을 모르면 막히는 게임</h3><p>답 ${f.answers}편 가운데 몇 편이 권했는지 적었습니다.</p><ul class="asked tally">${f.games.map(({ id, answers }) => { const g = games.find((x) => x.id === id); return `<li><a href="${base}g/${id}/">${esc(g.name)}</a><span>${answers}편</span>${rank(g) ? `<span>${grGame(g, "GenRank에서 보기")}</span>` : ""}</li>`; }).join("")}</ul>
 <h3>질문별로 AI가 권한 게임 보기</h3><ul class="asked">${week.questions.map((q) => `<li><a href="${base}q/${q.slug}/">${esc(q.text)}</a><span>${grLink(`q/${q.slug}`, "GenRank에서 답 읽기")}</span></li>`).join("")}</ul>${source}</section>
 <section class="duo pic"><div>${photo("blokus", base, true)}</div><div><h2>사진으로도 견줘 보세요</h2><p>가름막을 밀면 왼쪽은 내 눈, 오른쪽은 아이 눈입니다. 블로커스 판에서 빨간 조각을 찾아보세요.</p><p class="btns"><a class="btn line" href="${base}photo/">우리 집 게임 사진으로 확인</a></p></div></section>
-<section id="games" class="games"><h2>어떤 게임을 꺼내려고 하세요?</h2>
-<p>말마다 왼쪽 반은 내 눈, 오른쪽 반은 아이 눈으로 칠했습니다. 두 말의 오른쪽 반이 비슷하면 아이가 헷갈리는 색입니다. 게임은 ${grLink(`c/${week.category}`, `GenRank ${week.week} 측정 주`)}에 AI가 많이 추천한 순서로 놓았습니다.</p>
-<label class="find">게임 이름 <input type="search" data-find placeholder="루미큐브" autocomplete="off"></label>
-<p class="btns jump" data-jump>${GROUPS.map((gr) => `<a class="btn line" href="#${gr.id}">${gr.s} ${ranked.filter((g) => g.need === gr.need).length}개</a>`).join("")}</p>
-<p data-none hidden>아직 살펴보지 못한 게임입니다. <a href="${base}photo/">게임 사진을 찍어 직접 확인</a>해 보세요.</p>
-${GROUPS.map((gr) => { const l = ranked.filter((g) => g.need === gr.need); return `<section data-group id="${gr.id}"><h3>${gr.h} <span>${l.length}개</span></h3><p>${gr.p}</p><ul class="list">${l.map((g) => row(g, base)).join("")}</ul></section>`; }).join("")}
-</section>
+<section class="askai" data-note><h2>AI에게 처음부터 이렇게 물어보세요</h2><blockquote data-text>우리 아이는 색을 구별하기 어려워. 색을 몰라도 모양이나 숫자로 할 수 있는 보드게임을 추천해 줘. 색이 꼭 필요한 게임은 빼고, 게임마다 색 말고 무엇으로 구별하는지도 적어 줘.</blockquote><button class="btn line" type="button" data-copy>글 복사하기</button><p role="status"></p>
+<p class="source">이번 주 AI 답은 ${grLink(`c/${week.category}`, "GenRank")} ${week.week} 측정 주에서 가져왔고, 이 사이트가 살펴본 게임만 옮겼습니다.</p></section>
 ${bar(base)}`,
 });
 

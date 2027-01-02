@@ -38,5 +38,7 @@ for (const f of [...walk("docs"), ...walk("data"), ...walk("src")].filter((f) =>
 const first = readFileSync(at("docs/index.html"), "utf8");
 assert.match(first, /<p[^>]* data-slow[^>]* hidden>[^<]+<\/p>/, "느림 안내");
 assert.match(first, /<div data-fail role="alert" hidden>[\s\S]*?<button[^>]* data-retry>다시 시도<\/button>/, "실패 안내와 다시 시도");
+assert.match(first, /<div data-empty hidden>[\s\S]*?href="#games"/, "게임을 못 찾았을 때 이어서 할 일");
+assert.ok(first.indexOf('id="games"') < first.indexOf('class="found"'), "게임 목록이 통계보다 먼저");
 
 console.log(`자료 시험 통과 (게임 ${games.length}개)`);
